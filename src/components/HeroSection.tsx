@@ -51,10 +51,10 @@ export function HeroSection() {
         {/* Call to Actions */}
         <div className="flex flex-wrap items-center gap-4 pt-4">
           <Link
-            href="/#projects"
+            href="/#about"
             className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg bg-[var(--text-primary)] text-[var(--bg-base)] text-sm font-medium hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
           >
-            <span>View Architecture Case Studies</span>
+            <span>Learn More About Me</span>
             <ArrowDown className="w-4 h-4" />
           </Link>
 

@@ -9,7 +9,9 @@ export function ExperienceTimeline() {
           Engineering Track Record
         </h2>
         <p className="text-sm sm:text-base text-[var(--text-secondary)]">
-          Senior technical leadership and engineering contributions spanning platform teams, core infrastructure, and high-growth technology companies.
+          Junior Software Engineer at Software development
+          <br />
+          2024.01.01 — 2026.05.31
         </p>
       </div>
 

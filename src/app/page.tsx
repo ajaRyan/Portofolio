@@ -1,9 +1,8 @@
 import { HeroSection } from "@/components/HeroSection";
-import { ProjectsFilter } from "@/components/ProjectsFilter";
+import { AboutMeSection } from "@/components/AboutMeSection";
 import { SkillsMatrix } from "@/components/SkillsMatrix";
 import { ExperienceTimeline } from "@/components/ExperienceTimeline";
 import { ContactSection } from "@/components/ContactSection";
-import { projects } from "@/data/projects";
 
 export default function HomePage() {
   return (
@@ -12,19 +11,8 @@ export default function HomePage() {
       {/* 1. Hero Introduction */}
       <HeroSection />
 
-      {/* 2. Featured Projects & Technical Case Studies */}
-      <section id="projects" className="space-y-8 scroll-mt-24">
-        <div className="space-y-2 max-w-2xl">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
-            Architectural Case Studies & Systems
-          </h2>
-          <p className="text-sm sm:text-base text-[var(--text-secondary)]">
-            Selected engineering work highlighting production scale, latency optimization, and distributed state coordination.
-          </p>
-        </div>
-
-        <ProjectsFilter projects={projects} />
-      </section>
+      {/* 2. About Me Profile & Core Competencies */}
+      <AboutMeSection />
 
       {/* 3. Technical Capabilities */}
       <section id="skills" className="scroll-mt-24">

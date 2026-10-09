@@ -15,7 +15,7 @@ export function ContactSection() {
             Let’s build something extraordinary.
           </h2>
           <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
-            Whether you have an architectural challenge, want to discuss a senior engineering opportunity, or simply want to talk distributed systems: my inbox is open.
+            When you need to hire software developers, I am available.
           </p>
         </div>
 
