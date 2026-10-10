@@ -4,6 +4,7 @@ import React from "react";
 import { TechLogo } from "./TechLogo";
 
 interface CircularProgressProps {
+  id?: string;
   name: string;
   proficiency: number; // Float value between 0.0 and 1.0 (e.g. 0.95)
   iconPath?: string;
@@ -12,6 +13,7 @@ interface CircularProgressProps {
 }
 
 export function CircularProgress({
+  id,
   name,
   proficiency,
   iconPath,
@@ -70,19 +72,13 @@ export function CircularProgress({
         </svg>
 
         {/* Center inner dark badge circle with icon or abbreviation */}
-        <div className="absolute inset-2.5 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex items-center justify-center p-3 shadow-inner group-hover:border-[var(--accent)] transition-colors">
-          {iconPath ? (
-            <TechLogo
-              id={name.toLowerCase().replace(/[^a-z0-9]/g, "-")}
-              name={name}
-              iconPath={iconPath}
-              className="w-7 h-7 text-[var(--text-primary)]"
-            />
-          ) : (
-            <span className="font-mono text-sm font-bold text-[var(--text-primary)]">
-              {initials}
-            </span>
-          )}
+        <div className="absolute inset-2.5 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex items-center justify-center p-2.5 sm:p-3 shadow-inner group-hover:border-[var(--accent)] transition-colors overflow-hidden">
+          <TechLogo
+            id={id || name.toLowerCase().replace(/[^a-z0-9]/g, "-")}
+            name={name}
+            iconPath={iconPath}
+            className="w-7 h-7 max-w-full max-h-full text-[var(--text-primary)]"
+          />
         </div>
       </div>
 

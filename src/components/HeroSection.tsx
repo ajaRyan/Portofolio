@@ -23,10 +23,10 @@ export function HeroSection() {
         {/* Headline & Editorial Copy */}
         <div className="space-y-4 max-w-3xl">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[var(--text-primary)] leading-[1.15]">
-            Engineering resilient distributed backends and craft-driven web applications.
+            Engineering resilient distributed backends and craft-driven Software applications.
           </h1>
           <p className="text-lg sm:text-xl text-[var(--text-secondary)] leading-relaxed font-normal">
-            Hi, I’m <span className="text-[var(--text-primary)] font-semibold">{profile.name}</span>. I design high-throughput stream engines, fault-tolerant cloud orchestration platforms, and accessible, responsive frontends with zero fluff.
+            Hi, I’m <span className="text-[var(--text-primary)] font-semibold">{profile.name}</span>. I am a Software Engineer with a passion for building high-quality products.
           </p>
         </div>
 

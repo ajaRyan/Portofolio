@@ -9,6 +9,7 @@ export interface Profile {
     github: string;
     linkedin: string;
     twitter?: string;
+    instagram?: string;
   };
   bioSummary: string[];
 }
@@ -24,6 +25,7 @@ export const profile: Profile = {
     github: "https://github.com/ajaRyan",
     linkedin: "https://linkedin.com/in/example",
     twitter: "https://x.com/example",
+    instagram: "https://www.instagram.com/defrian.aidi/",
   },
   bioSummary: [
     "Creating high-quality software solutions for business applications.",

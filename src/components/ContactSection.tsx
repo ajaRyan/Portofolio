@@ -32,6 +32,15 @@ export function ContactSection() {
             <span>Connect on LinkedIn</span>
             <ArrowUpRight className="w-4 h-4" />
           </a>
+           <a
+            href={profile.socials.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-base)] text-sm font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+          >
+            <span>Connect on Instagram</span>
+            <ArrowUpRight className="w-4 h-4" />
+          </a>
 
           <a
             href={profile.socials.github}

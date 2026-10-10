@@ -12,6 +12,7 @@ export function Navbar() {
   const navLinks = [
     { href: "/#about", label: "About" },
     { href: "/#skills", label: "Capabilities" },
+    { href: "/#services", label: "Services" },
     { href: "/#experience", label: "Experience" },
     { href: "/#contact", label: "Contact" },
   ];

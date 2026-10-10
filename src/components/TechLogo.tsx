@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 
 interface TechLogoProps {
   id: string;
@@ -7,15 +9,40 @@ interface TechLogoProps {
   iconPath?: string;
 }
 
+// Built-in mapping from skill IDs to local icons provided in /icons
+const LOCAL_ICON_MAP: Record<string, string> = {
+  html: "/icons/HTML.png",
+  css: "/icons/CSS.png",
+  javascript: "/icons/JS.png",
+  js: "/icons/JS.png",
+  tailwind: "/icons/Tailwind.png",
+  aspnet: "/icons/ASPNET.png",
+  "asp-net": "/icons/ASPNET.png",
+  "dotnet-framework": "/icons/Net.png",
+  dotnet: "/icons/Net.png",
+  net: "/icons/Net.png",
+  php: "/icons/PHP.png",
+  laravel: "/icons/Laravel.png",
+  "jetpack-compose": "/icons/JetpackCompose.png",
+  jetpackcompose: "/icons/JetpackCompose.png",
+};
+
 export function TechLogo({ id, name, className = "w-5 h-5", iconPath }: TechLogoProps) {
-  // 1. If a custom iconPath is provided (local /icons/file.svg or external URL)
-  if (iconPath) {
+  const [imgError, setImgError] = useState(false);
+
+  // Resolve icon path from props or built-in registry
+  const normalizedId = id.toLowerCase().trim();
+  const targetIcon = !imgError ? (iconPath || LOCAL_ICON_MAP[normalizedId]) : undefined;
+
+  // 1. Render custom image icon if provided or mapped
+  if (targetIcon) {
     return (
       <img
-        src={iconPath}
+        src={targetIcon}
         alt={name}
-        className={`${className} object-contain`}
+        className={`${className} max-w-full max-h-full object-contain shrink-0 select-none`}
         loading="lazy"
+        onError={() => setImgError(true)}
       />
     );
   }
@@ -155,6 +182,34 @@ export function TechLogo({ id, name, className = "w-5 h-5", iconPath }: TechLogo
       return (
         <svg viewBox="0 0 24 24" className={className} fill="currentColor">
           <path d="M4 2h16v10H4zM4 12h8l-8 10zM12 12h8v10z" />
+        </svg>
+      );
+    case "wcag":
+      return (
+        <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="4" r="2" />
+          <path d="m4.5 9.5 7.5 1.5 7.5-1.5" />
+          <path d="M12 11v10" />
+          <path d="m7.5 21 4.5-5 4.5 5" />
+        </svg>
+      );
+    case "state-machines":
+      return (
+        <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="6" cy="12" r="3" />
+          <circle cx="18" cy="12" r="3" />
+          <path d="M9 10a5 5 0 0 1 6 0" />
+          <path d="M15 14a5 5 0 0 1-6 0" />
+          <path d="M14 8l2 2-2 2" />
+          <path d="M10 16l-2-2 2-2" />
+        </svg>
+      );
+    case "observability":
+      return (
+        <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M3 3v18h18" />
+          <path d="m19 9-5 5-4-4-3 3" />
+          <circle cx="19" cy="9" r="1.5" fill="currentColor" />
         </svg>
       );
     default:

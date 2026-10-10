@@ -1,6 +1,7 @@
 import { HeroSection } from "@/components/HeroSection";
 import { AboutMeSection } from "@/components/AboutMeSection";
 import { SkillsMatrix } from "@/components/SkillsMatrix";
+import { ServicesSection } from "@/components/ServicesSection";
 import { ExperienceTimeline } from "@/components/ExperienceTimeline";
 import { ContactSection } from "@/components/ContactSection";
 
@@ -19,12 +20,15 @@ export default function HomePage() {
         <SkillsMatrix />
       </section>
 
-      {/* 4. Experience Timeline */}
+      {/* 4. Engineering Services */}
+      <ServicesSection />
+
+      {/* 5. Experience Timeline */}
       <section id="experience" className="scroll-mt-24">
         <ExperienceTimeline />
       </section>
 
-      {/* 5. Direct Outreach Contact Hub */}
+      {/* 6. Direct Outreach Contact Hub */}
       <ContactSection />
     </div>
   );

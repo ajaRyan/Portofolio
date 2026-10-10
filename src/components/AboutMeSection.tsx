@@ -1,14 +1,45 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
-import { Download } from "lucide-react";
+import { Download, ChevronLeft, ChevronRight } from "lucide-react";
 import { aboutMeData } from "@/data/about";
 import { CircularProgress } from "./CircularProgress";
 
 export function AboutMeSection() {
   const [imgSrc, setImgSrc] = useState(aboutMeData.avatarUrl);
-  const topSkills = aboutMeData.getTopSkills(5);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+
+  // All atomic skills from the single source of truth, pre-sorted descending by proficiency
+  const allSkillsSorted = aboutMeData.getAllSkillsSorted();
+
+  const checkScroll = () => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 4);
+  };
+
+  useEffect(() => {
+    checkScroll();
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    el.addEventListener("scroll", checkScroll, { passive: true });
+    window.addEventListener("resize", checkScroll);
+    return () => {
+      el.removeEventListener("scroll", checkScroll);
+      window.removeEventListener("resize", checkScroll);
+    };
+  }, []);
+
+  const handleScroll = (direction: "left" | "right") => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    const scrollAmount = direction === "left" ? -320 : 320;
+    el.scrollBy({ left: scrollAmount, behavior: "smooth" });
+  };
 
   const handleImageError = () => {
     // If local uploaded image is not found at /images/avatar.jpg, fallback to editorial AI portrait
@@ -77,16 +108,71 @@ export function AboutMeSection() {
         </div>
       </div>
 
-      {/* 3. Bottom Row: Circular Progress Skills */}
-      <div className="pt-8 border-t border-[var(--border-subtle)]">
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6 sm:gap-4 items-center justify-center">
-          {topSkills.map((skill) => (
-            <CircularProgress
-              key={skill.name}
-              name={skill.name}
-              proficiency={skill.proficiency}
-              iconPath={skill.icon}
-            />
+      {/* 3. Bottom Row: Horizontally Scrollable Circular Progress Skills (Ordered Descending) */}
+      <div className="pt-8 border-t border-[var(--border-subtle)] space-y-4">
+        <div className="flex items-center justify-between">
+          <div className="space-y-0.5">
+            <h3 className="text-sm font-semibold tracking-wide uppercase font-mono text-[var(--accent)]">
+              Core Technical Proficiencies
+            </h3>
+            <p className="text-xs text-[var(--text-secondary)]">
+              All engineering competencies ranked by current depth & production mastery
+            </p>
+          </div>
+
+          {/* Carousel Left / Right Navigation Controls */}
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => handleScroll("left")}
+              disabled={!canScrollLeft}
+              aria-label="Scroll left through proficiencies"
+              className={`p-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-all min-h-[36px] min-w-[36px] flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[var(--accent)] ${
+                canScrollLeft
+                  ? "hover:bg-[var(--bg-subtle)] opacity-100 cursor-pointer"
+                  : "opacity-35 cursor-not-allowed"
+              }`}
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => handleScroll("right")}
+              disabled={!canScrollRight}
+              aria-label="Scroll right through proficiencies"
+              className={`p-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-all min-h-[36px] min-w-[36px] flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[var(--accent)] ${
+                canScrollRight
+                  ? "hover:bg-[var(--bg-subtle)] opacity-100 cursor-pointer"
+                  : "opacity-35 cursor-not-allowed"
+              }`}
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* Scrollable Track */}
+        <div
+          ref={scrollContainerRef}
+          tabIndex={0}
+          role="region"
+          aria-label="Skills proficiency carousel, ordered descending"
+          className="flex items-center gap-6 sm:gap-8 overflow-x-auto pb-4 pt-2 no-scrollbar scroll-smooth focus:outline-none focus:ring-1 focus:ring-[var(--accent)] rounded-xl"
+          style={{ scrollSnapType: "x mandatory", WebkitOverflowScrolling: "touch" }}
+        >
+          {allSkillsSorted.map((skill) => (
+            <div
+              key={skill.id}
+              className="flex-shrink-0"
+              style={{ scrollSnapAlign: "start" }}
+            >
+              <CircularProgress
+                id={skill.id}
+                name={skill.name}
+                proficiency={skill.proficiency}
+                iconPath={skill.icon}
+              />
+            </div>
           ))}
         </div>
       </div>

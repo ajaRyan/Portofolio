@@ -58,10 +58,7 @@ export function ExperienceTimeline() {
               <ul className="space-y-2 text-xs sm:text-sm text-[var(--text-secondary)] list-disc list-inside">
                 {exp.keyContributions.map((bullet, bIdx) => (
                   <li key={bIdx} className="leading-relaxed">
-                    <span className="text-[var(--text-primary)] font-medium">
-                      {bullet.split(",")[0]},
-                    </span>
-                    <span>{bullet.substring(bullet.indexOf(",") + 1)}</span>
+                    {bullet}
                   </li>
                 ))}
               </ul>
