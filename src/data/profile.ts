@@ -20,11 +20,10 @@ export const profile: Profile = {
   headline: "Building high-performance distributed systems, resilient cloud infrastructure, and craft-driven Software applications.",
   location: "Riau Islands, Indonesia",
   availability: "Available for select Junior engineering roles & architectural consulting",
-  email: "AjaRyan586@gmail.com",
+  email: "defrian.aidi.a@gmail.com",
   socials: {
     github: "https://github.com/ajaRyan",
-    linkedin: "https://linkedin.com/in/example",
-    twitter: "https://x.com/example",
+    linkedin: "https://www.linkedin.com/in/defrian-aidi-ansyah-7baba1442/",
     instagram: "https://www.instagram.com/defrian.aidi/",
   },
   bioSummary: [

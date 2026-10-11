@@ -67,7 +67,7 @@ export const SKILLS_REGISTRY: Record<string, SkillItem> = {
     level: "Intermediate",
     proficiency: 0.6,
     notes: "Object-oriented programming, LINQ, asynchronous task-based patterns",
-    icon: "/icons/CSharp.png",
+    icon: "/icons/csharp.png",
   },
   "aspnet": {
     id: "aspnet",
@@ -161,6 +161,7 @@ export const starterPacks: StarterPack[] = [
         name: "C#",
         role: "Primary Language",
         detail: "Strongly typed object-oriented programming with asynchronous task paradigms and LINQ queries.",
+        icon: "/icons/csharp.png",
       },
       {
         id: "aspnet",

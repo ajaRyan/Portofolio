@@ -11,6 +11,8 @@ interface TechLogoProps {
 
 // Built-in mapping from skill IDs to local icons provided in /icons
 const LOCAL_ICON_MAP: Record<string, string> = {
+  csharp: "/icons/csharp.png",
+  "c#": "/icons/csharp.png",
   html: "/icons/HTML.png",
   css: "/icons/CSS.png",
   javascript: "/icons/JS.png",
@@ -25,6 +27,7 @@ const LOCAL_ICON_MAP: Record<string, string> = {
   laravel: "/icons/Laravel.png",
   "jetpack-compose": "/icons/JetpackCompose.png",
   jetpackcompose: "/icons/JetpackCompose.png",
+  kotlin: "/icons/Kotlin.png",
 };
 
 export function TechLogo({ id, name, className = "w-5 h-5", iconPath }: TechLogoProps) {

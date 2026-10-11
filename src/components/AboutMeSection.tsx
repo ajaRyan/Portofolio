@@ -97,7 +97,7 @@ export function AboutMeSection() {
           <div className="pt-2">
             <a
               href={aboutMeData.cvUrl}
-              download
+              download="CV-DEFRIAN_AIDI.pdf"
               className="inline-flex items-center gap-2.5 px-6 py-3.5 min-h-[44px] rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-medium text-sm transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:ring-offset-2 shadow-sm"
               aria-label="Download Curriculum Vitae (PDF)"
             >

@@ -9,9 +9,7 @@ export function ExperienceTimeline() {
           Engineering Track Record
         </h2>
         <p className="text-sm sm:text-base text-[var(--text-secondary)]">
-          Junior Software Engineer at Software development
-          <br />
-          2024.01.01 — 2026.05.31
+          Hands-on software development track across cross-platform mobile, desktop systems, and competitive enterprise engineering.
         </p>
       </div>
 

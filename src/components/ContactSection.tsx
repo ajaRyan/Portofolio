@@ -18,7 +18,7 @@ export function ContactSection() {
             When you need to hire software developers, I am available.
           </p>
         </div>
-
+        
         {/* Contact actions */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
           <EmailCopyButton variant="primary" showAddress={true} className="text-base py-3" />
