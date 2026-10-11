@@ -1,5 +1,7 @@
+"use client";
+
 import React from "react";
-import { services, ServiceItem } from "@/data/services";
+import { services } from "@/data/services";
 import {
   Globe,
   Smartphone,
@@ -10,6 +12,7 @@ import {
   LucideIcon,
   Briefcase,
 } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 const iconMap: Record<string, LucideIcon> = {
   Globe,
@@ -21,6 +24,8 @@ const iconMap: Record<string, LucideIcon> = {
 };
 
 export function ServicesSection() {
+  const { t } = useLanguage();
+
   return (
     <section
       id="services"
@@ -31,20 +36,23 @@ export function ServicesSection() {
       <div className="space-y-3 max-w-2xl">
         <div className="flex items-center gap-2 font-mono text-xs text-[var(--accent)] font-semibold tracking-wide uppercase">
           <Briefcase className="w-4 h-4" />
-          <span>Services & Solutions</span>
+          <span>{t.services.badge}</span>
         </div>
         <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
-          Services
+          {t.services.heading}
         </h2>
         <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-          Comprehensive software development and architectural engineering services tailored for scalable, resilient, and multi-platform digital products.
+          {t.services.description}
         </p>
       </div>
 
       {/* 3-Column Services Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {services.map((service: ServiceItem) => {
-          const IconComponent = iconMap[service.iconName] || Briefcase;
+        {t.services.items.map((service) => {
+          const matchedService = services.find((s) => s.id === service.id);
+          const iconKey = matchedService ? matchedService.iconName : "Briefcase";
+          const IconComponent = iconMap[iconKey] || Briefcase;
+          const techList = matchedService ? matchedService.technologies : [];
 
           return (
             <article
@@ -70,7 +78,7 @@ export function ServicesSection() {
 
               {/* Technologies / Capabilities tags */}
               <div className="pt-4 border-t border-[var(--border-subtle)]/70 flex flex-wrap gap-1.5">
-                {service.technologies.map((tech) => (
+                {techList.map((tech) => (
                   <span
                     key={tech}
                     className="inline-block px-2.5 py-1 text-xs font-mono font-medium rounded-md bg-[var(--bg-subtle)] text-[var(--text-secondary)] border border-[var(--border-subtle)]"

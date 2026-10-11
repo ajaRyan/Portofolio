@@ -1,9 +1,13 @@
+"use client";
+
 import Link from "next/link";
 import { profile } from "@/data/profile";
 import { ArrowUpRight } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
+  const { t } = useLanguage();
 
   return (
     <footer className="w-full border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] py-12 transition-colors">
@@ -14,11 +18,11 @@ export function Footer() {
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <span className="font-mono text-xs text-[var(--text-secondary)]">
-                Static Build • Hosted at Edge • Zero Tracking
+                {t.footer.edgeBadge}
               </span>
             </div>
             <p className="text-sm text-[var(--text-muted)] font-mono">
-              © {currentYear} {profile.name}. Hand-crafted with Next.js & Tailwind CSS.
+              © {currentYear} {profile.name}. {t.footer.craftedWith}
             </p>
           </div>
 

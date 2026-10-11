@@ -3,18 +3,21 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ThemeToggle } from "./ThemeToggle";
+import { LanguageToggle } from "./LanguageToggle";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { profile } from "@/data/profile";
+import { useLanguage } from "@/context/LanguageContext";
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { t } = useLanguage();
 
   const navLinks = [
-    { href: "/#about", label: "About" },
-    { href: "/#skills", label: "Capabilities" },
-    { href: "/#services", label: "Services" },
-    { href: "/#experience", label: "Experience" },
-    { href: "/#contact", label: "Contact" },
+    { href: "/#about", label: t.nav.about },
+    { href: "/#skills", label: t.nav.skills },
+    { href: "/#services", label: t.nav.services },
+    { href: "/#experience", label: t.nav.experience },
+    { href: "/#contact", label: t.nav.contact },
   ];
 
   return (
@@ -28,7 +31,7 @@ export function Navbar() {
           >
             <span className="w-2 h-2 rounded-full bg-[var(--accent)]" />
             <span className="font-semibold">{profile.name}</span>
-            <span className="text-[var(--text-muted)] hidden sm:inline">/ portfolio</span>
+            <span className="text-[var(--text-muted)] hidden sm:inline">{t.nav.brandSuffix}</span>
           </Link>
 
           {/* Desktop Navigation Links */}
@@ -44,7 +47,7 @@ export function Navbar() {
             ))}
           </nav>
 
-          {/* Right controls: GitHub, Theme Toggle, Mobile Menu Button */}
+          {/* Right controls: GitHub, Language Toggle, Theme Toggle, Mobile Menu Button */}
           <div className="flex items-center gap-2">
             <a
               href={profile.socials.github}
@@ -57,6 +60,7 @@ export function Navbar() {
               <ArrowUpRight className="w-3.5 h-3.5 text-[var(--text-muted)]" />
             </a>
 
+            <LanguageToggle />
             <ThemeToggle />
 
             {/* Mobile Hamburger Button */}
@@ -86,14 +90,14 @@ export function Navbar() {
               {link.label}
             </Link>
           ))}
-          <div className="pt-2 border-t border-[var(--border-subtle)]">
+          <div className="pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between">
             <a
               href={profile.socials.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-between px-3 py-3 text-sm font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] rounded-lg hover:bg-[var(--bg-subtle)] min-h-[44px]"
+              className="flex items-center gap-2 px-3 py-3 text-sm font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] rounded-lg hover:bg-[var(--bg-subtle)] min-h-[44px]"
             >
-              <span>View GitHub</span>
+              <span>{t.nav.viewGithub}</span>
               <ArrowUpRight className="w-4 h-4" />
             </a>
           </div>

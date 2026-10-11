@@ -47,6 +47,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 
+# wrangler
+.wrangler/
+.wrangler_config/
+.wrangler_cache/
+
 # layout & screenshot artifacts (jika disimpan di folder tertentu)
 # layouts/
 # *.png

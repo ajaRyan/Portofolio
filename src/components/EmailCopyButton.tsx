@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { profile } from "@/data/profile";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface EmailCopyButtonProps {
   className?: string;
@@ -16,6 +17,7 @@ export function EmailCopyButton({
   showAddress = true,
 }: EmailCopyButtonProps) {
   const [copied, setCopied] = useState(false);
+  const { t } = useLanguage();
 
   const handleCopy = async () => {
     let success = false;
@@ -70,13 +72,13 @@ export function EmailCopyButton({
         <>
           <Check className="w-4 h-4 text-emerald-500 animate-in fade-in" />
           <span className="text-emerald-600 dark:text-emerald-400 font-mono">
-            Copied to clipboard
+            {t.hero.copied}
           </span>
         </>
       ) : (
         <>
           <Copy className="w-4 h-4 text-[var(--text-muted)]" />
-          <span>{showAddress ? profile.email : "Copy Email"}</span>
+          <span>{showAddress ? profile.email : t.hero.copyEmail}</span>
         </>
       )}
     </button>

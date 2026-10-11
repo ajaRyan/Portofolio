@@ -5,12 +5,14 @@ import Image from "next/image";
 import { Download, ChevronLeft, ChevronRight } from "lucide-react";
 import { aboutMeData } from "@/data/about";
 import { CircularProgress } from "./CircularProgress";
+import { useLanguage } from "@/context/LanguageContext";
 
 export function AboutMeSection() {
   const [imgSrc, setImgSrc] = useState(aboutMeData.avatarUrl);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
+  const { t } = useLanguage();
 
   // All atomic skills from the single source of truth, pre-sorted descending by proficiency
   const allSkillsSorted = aboutMeData.getAllSkillsSorted();
@@ -57,10 +59,10 @@ export function AboutMeSection() {
       {/* 1. Header: Title & Subtitle */}
       <div className="text-center space-y-2 max-w-2xl mx-auto">
         <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
-          {aboutMeData.title}
+          {t.about.title}
         </h2>
         <p className="text-xs sm:text-sm font-mono tracking-wide text-[var(--text-secondary)]">
-          {aboutMeData.subtitle}
+          {t.about.subtitle}
         </p>
       </div>
 
@@ -86,11 +88,12 @@ export function AboutMeSection() {
         {/* Right Column: Narrative Editorial Biography & Action CTA */}
         <div className="lg:col-span-7 space-y-6">
           <div className="space-y-4 text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)] font-normal">
-            {aboutMeData.bioParagraphs.map((para, idx) => (
-              <p key={idx} className="text-justify sm:text-left">
-                {para}
-              </p>
-            ))}
+            <p className="text-justify sm:text-left">
+              {t.about.paragraph1}
+            </p>
+            <p className="text-justify sm:text-left">
+              {t.about.paragraph2}
+            </p>
           </div>
 
           {/* Download CV Button CTA */}
@@ -99,10 +102,10 @@ export function AboutMeSection() {
               href={aboutMeData.cvUrl}
               download="CV-DEFRIAN_AIDI.pdf"
               className="inline-flex items-center gap-2.5 px-6 py-3.5 min-h-[44px] rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-medium text-sm transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:ring-offset-2 shadow-sm"
-              aria-label="Download Curriculum Vitae (PDF)"
+              aria-label={t.about.downloadCvAria}
             >
               <Download className="w-4 h-4" />
-              <span>Download CV</span>
+              <span>{t.about.downloadCv}</span>
             </a>
           </div>
         </div>
@@ -113,10 +116,10 @@ export function AboutMeSection() {
         <div className="flex items-center justify-between">
           <div className="space-y-0.5">
             <h3 className="text-sm font-semibold tracking-wide uppercase font-mono text-[var(--accent)]">
-              Core Technical Proficiencies
+              {t.about.proficienciesHeading}
             </h3>
             <p className="text-xs text-[var(--text-secondary)]">
-              All engineering competencies ranked by current depth & production mastery
+              {t.about.proficienciesSubheading}
             </p>
           </div>
 
@@ -126,7 +129,7 @@ export function AboutMeSection() {
               type="button"
               onClick={() => handleScroll("left")}
               disabled={!canScrollLeft}
-              aria-label="Scroll left through proficiencies"
+              aria-label={t.about.scrollLeftAria}
               className={`p-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-all min-h-[36px] min-w-[36px] flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[var(--accent)] ${
                 canScrollLeft
                   ? "hover:bg-[var(--bg-subtle)] opacity-100 cursor-pointer"
@@ -139,7 +142,7 @@ export function AboutMeSection() {
               type="button"
               onClick={() => handleScroll("right")}
               disabled={!canScrollRight}
-              aria-label="Scroll right through proficiencies"
+              aria-label={t.about.scrollRightAria}
               className={`p-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-all min-h-[36px] min-w-[36px] flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[var(--accent)] ${
                 canScrollRight
                   ? "hover:bg-[var(--bg-subtle)] opacity-100 cursor-pointer"

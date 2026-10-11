@@ -4,12 +4,14 @@ import React, { useState, useId } from "react";
 import { starterPacks, StarterPack, Technology } from "@/data/skills";
 import { TechLogo } from "./TechLogo";
 import { Search, ChevronLeft, ChevronRight, Layers, X } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export function SkillsMatrix() {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeTechByPack, setActiveTechByPack] = useState<Record<string, string | null>>({});
   const [currentPage, setCurrentPage] = useState(0);
   const searchInputId = useId();
+  const { t } = useLanguage();
 
   // Filter packs based on query matching title, tagline, description, or contained tech names
   const filteredPacks = starterPacks.filter((pack) => {
@@ -51,20 +53,20 @@ export function SkillsMatrix() {
       <div className="space-y-3 max-w-2xl">
         <div className="flex items-center gap-2 font-mono text-xs text-[var(--accent)] font-semibold">
           <Layers className="w-4 h-4" />
-          <span>Development Starter Packs</span>
+          <span>{t.skills.badge}</span>
         </div>
         <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
-          Engineering Kits & Architecture Stacks
+          {t.skills.heading}
         </h2>
         <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-          Curated technology starter kits configured for real production systems. Select any technology icon to inspect runtime roles, type systems, and architectural decisions.
+          {t.skills.description}
         </p>
       </div>
 
       {/* Search Input Bar (matching reference mockup with high contrast and accessible controls) */}
       <div className="space-y-2">
         <label htmlFor={searchInputId} className="block text-xs font-mono font-medium text-[var(--text-secondary)]">
-          Search starter packs & technologies
+          {t.skills.searchLabel}
         </label>
         <div className="relative max-w-xl">
           <input
@@ -75,7 +77,7 @@ export function SkillsMatrix() {
               setSearchQuery(e.target.value);
               setCurrentPage(0);
             }}
-            placeholder="Type your favorite stack (e.g. Next.js, Mobile, Docker)..."
+            placeholder={t.skills.searchPlaceholder}
             className="w-full pl-11 pr-10 py-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:border-transparent transition-all shadow-sm"
           />
           <Search className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-[var(--text-muted)] pointer-events-none" />
@@ -87,7 +89,7 @@ export function SkillsMatrix() {
                 setCurrentPage(0);
               }}
               className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
-              aria-label="Clear search input"
+              aria-label={t.skills.clearSearchAria}
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -99,17 +101,17 @@ export function SkillsMatrix() {
       {filteredPacks.length === 0 && (
         <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-10 text-center space-y-3">
           <p className="text-sm font-medium text-[var(--text-primary)]">
-            No starter packs found matching &ldquo;{searchQuery}&rdquo;.
+            {t.skills.noResultsTitle} &ldquo;{searchQuery}&rdquo;.
           </p>
           <p className="text-xs text-[var(--text-secondary)]">
-            Try searching for terms like &ldquo;Next.js&rdquo;, &ldquo;React Native&rdquo;, &ldquo;Go&rdquo;, or &ldquo;PostgreSQL&rdquo;.
+            {t.skills.noResultsHint}
           </p>
           <button
             type="button"
             onClick={() => setSearchQuery("")}
             className="inline-flex items-center px-4 py-2 text-xs font-mono font-medium rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] transition-colors"
           >
-            Reset filter
+            {t.skills.resetFilter}
           </button>
         </div>
       )}
@@ -168,7 +170,7 @@ export function SkillsMatrix() {
                             className="text-[10px] font-mono text-[var(--text-muted)] hover:text-[var(--text-primary)] focus:outline-none focus:underline"
                             aria-label={`Close ${activeTech.name} details`}
                           >
-                            Hide
+                            {t.skills.hideDetail}
                           </button>
                         </div>
                         <p className="text-xs text-[var(--text-secondary)] leading-normal">
@@ -177,7 +179,7 @@ export function SkillsMatrix() {
                       </div>
                     ) : (
                       <p className="text-xs text-center font-mono">
-                        Click any technology icon below to inspect architecture details
+                        {t.skills.inspectHint}
                       </p>
                     )}
                   </div>
@@ -223,7 +225,7 @@ export function SkillsMatrix() {
                     </div>
 
                     <div className="text-[11px] font-mono text-[var(--text-muted)] shrink-0">
-                      {pack.technologies.length} tech modules
+                      {pack.technologies.length} {t.skills.modulesCount}
                     </div>
                   </div>
                 </article>
@@ -235,7 +237,7 @@ export function SkillsMatrix() {
           {totalPages > 1 && (
             <div className="flex items-center justify-between pt-4 border-t border-[var(--border-subtle)]">
               <div className="text-xs font-mono text-[var(--text-secondary)]">
-                Showing pack {safeCurrentPage * PAGE_SIZE + 1} &ndash; {Math.min((safeCurrentPage + 1) * PAGE_SIZE, filteredPacks.length)} of {filteredPacks.length}
+                {t.skills.showingPacks} {safeCurrentPage * PAGE_SIZE + 1} &ndash; {Math.min((safeCurrentPage + 1) * PAGE_SIZE, filteredPacks.length)} of {filteredPacks.length}
               </div>
 
               <div className="flex items-center gap-2">
@@ -247,7 +249,7 @@ export function SkillsMatrix() {
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-xs font-mono text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" />
-                  <span>Previous</span>
+                  <span>{t.skills.prev}</span>
                 </button>
 
                 <div className="flex items-center gap-1">
@@ -275,7 +277,7 @@ export function SkillsMatrix() {
                   aria-label="Next starter packs page"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-xs font-mono text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
                 >
-                  <span>Next</span>
+                  <span>{t.skills.next}</span>
                   <ChevronRight className="w-3.5 h-3.5" />
                 </button>
               </div>
