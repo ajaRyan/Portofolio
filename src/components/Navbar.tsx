@@ -16,6 +16,7 @@ export function Navbar() {
     { href: "/#about", label: t.nav.about },
     { href: "/#skills", label: t.nav.skills },
     { href: "/#services", label: t.nav.services },
+    { href: "/#projects", label: t.nav.projects },
     { href: "/#experience", label: t.nav.experience },
     { href: "/#contact", label: t.nav.contact },
   ];

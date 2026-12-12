@@ -3,11 +3,17 @@ export interface ProjectMetric {
   value: string;
 }
 
+export type ProjectCategory =
+  | "Mobile Cross-Platform"
+  | "Backend & Microservices"
+  | "Full-Stack Web"
+  | "Game Development";
+
 export interface Project {
   slug: string;
   title: string;
   tagline: string;
-  category: "Distributed Systems" | "Full-Stack" | "Developer Tooling" | "Cloud Infrastructure";
+  category: ProjectCategory;
   featured: boolean;
   period: string;
   role: string;
@@ -25,109 +31,147 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    slug: "strata-stream",
-    title: "StrataStream",
-    tagline: "Low-latency streaming event broker with real-time backpressure propagation.",
-    category: "Distributed Systems",
+    slug: "lapak-digital-mobile",
+    title: "NuSify / Lapak Digital Mobile",
+    tagline: "Cross-platform Kotlin Multiplatform & Compose Multiplatform client for subscription services.",
+    category: "Mobile Cross-Platform",
     featured: true,
-    period: "2024",
-    role: "Lead Systems Architect",
-    summary: "Engineered a distributed event replication engine processing over 120,000 events/sec per node with guaranteed $p99$ latency under 4ms.",
-    problem: "Legacy message queues experienced cascading buffer starvation during traffic spikes, causing memory bloat and consumer lag across regional edge clusters.",
-    solution: "Designed an asynchronous ring-buffer engine in Go and Rust utilizing memory-mapped disk journals and TCP-level flow control to propagate backpressure without dropping frames.",
+    period: "2026",
+    role: "Mobile Software Engineer",
+    summary:
+      "Cross-platform mobile application built with Kotlin Multiplatform (KMP) and Compose Multiplatform targeting Android and iOS from a unified shared module.",
+    problem:
+      "Maintaining separate Android and iOS clients for service catalogs, authentication, and subscription plans creates duplicated business logic and UI drift.",
+    solution:
+      "Structured a shared Clean Architecture codebase with feature-based data/domain/presentation layers, Koin dependency injection, Ktor networking, and a unified Material 3 design system.",
     architectureDetails: [
-      "Zero-copy socket forwarding using OS splice syscalls",
-      "Raft consensus protocol for dynamic cluster partition rebalancing",
-      "Append-only segment storage with zero lock contention across reader worker pools",
-      "Prometheus & OpenTelemetry metrics exporter instrumented across internal queues",
+      "Shared UI, navigation, and MVI state management inside :shared/commonMain for Android and iOS",
+      "Modular Koin DI setup splitting Core, Network, Platform, Auth, and Catalog modules",
+      "Ktor Client factory with Bearer token authentication, content negotiation, and platform-specific HTTP engines (OkHttp/Darwin)",
+      "Platform expect/actual abstractions for secure storage and Google credential sign-in flows",
     ],
     metrics: [
-      { label: "Throughput", value: "120K ev/s" },
-      { label: "P99 Latency", value: "< 3.8ms" },
-      { label: "Memory Footprint", value: "-62%" },
-      { label: "Availability", value: "99.995%" },
+      { label: "Targets", value: "Android & iOS" },
+      { label: "Architecture", value: "Clean + MVI" },
+      { label: "Shared Code", value: ":shared module" },
+      { label: "DI & Network", value: "Koin + Ktor" },
     ],
-    techStack: ["Go", "Rust", "gRPC", "Raft Consensus", "Docker", "Prometheus"],
+    techStack: [
+      "Kotlin Multiplatform",
+      "Compose Multiplatform",
+      "Ktor",
+      "Koin",
+      "Navigation Compose",
+      "Material 3",
+    ],
     links: {
-      github: "https://github.com/example/stratastream",
-      live: "https://stratastream.example.com",
+      github: "https://github.com/ajaRyan/Lapak_Digital_MobileApp",
     },
   },
   {
-    slug: "chronos-db",
-    title: "ChronosDB",
-    tagline: "High-density time-series indexing engine tailored for telemetry telemetry telemetry monitoring.",
-    category: "Distributed Systems",
+    slug: "mango-microservices",
+    title: "Mango Microservices E-Commerce",
+    tagline: "Modular ASP.NET Core e-commerce system with Ocelot API Gateway and five isolated domain services.",
+    category: "Backend & Microservices",
     featured: true,
-    period: "2023 - 2024",
-    role: "Principal Engineer",
-    summary: "A purpose-built columnar time-series storage engine providing 14x compression over vanilla Postgres for metric rollups.",
-    problem: "Relational tables became bottlenecked when storing multi-terabyte infrastructure telemetry, driving up disk costs and degrading aggregation queries.",
-    solution: "Implemented an LSM-tree (Log-Structured Merge-tree) with Gorilla floating-point XOR delta-compression and SIMD-accelerated range filters.",
+    period: "2025 - 2026",
+    role: "Backend Developer (Course + Modernization)",
+    summary:
+      "Service-based e-commerce application originally built while studying ASP.NET Core microservices architecture, then modernized with route fixes, local configuration safety, and automated integration checks.",
+    problem:
+      "Monolithic backends tightly couple identity, catalog, cart, coupon, and order lifecycles, making independent service boundaries harder to reason about.",
+    solution:
+      "Separated Auth, Product, Coupon, ShoppingCart, and Order into dedicated ASP.NET Core Web APIs fronted by an Ocelot API Gateway and an ASP.NET Core MVC web client using JWT Bearer authentication.",
     architectureDetails: [
-      "Gorilla bit-packing algorithm achieving 1.37 bytes per float measurement",
-      "Tiered storage manager offloading cold parquet blocks to S3 automatically",
-      "Custom vector query engine executing parallel aggregations across memory mapped files",
+      "5 independent domain APIs (AuthApi, ProductApi, CouponAPI, ShoppingCartApi, OrderApi) each owning an isolated SQL Server database via EF Core",
+      "Ocelot API Gateway consolidating upstream client requests and JWT validation",
+      "ASP.NET Core Identity + JWT token issuance in AuthApi for role-based authorization",
+      "Stripe Checkout integration running strictly in test mode for order payment simulation",
     ],
     metrics: [
-      { label: "Compression Ratio", value: "14.2x" },
-      { label: "Query Speedup", value: "8.5x" },
-      { label: "Storage Saved", value: "4.2 TB" },
+      { label: "Projects", value: "7 Total" },
+      { label: "Domain APIs", value: "5 Services" },
+      { label: "Gateway", value: "Ocelot" },
+      { label: "Security", value: "JWT + Identity" },
     ],
-    techStack: ["Rust", "Apache Arrow", "Parquet", "S3 API", "TypeScript CLI"],
+    techStack: [
+      "C#",
+      "ASP.NET Core",
+      "Ocelot",
+      "Entity Framework Core",
+      "SQL Server",
+      "Stripe (Test Mode)",
+    ],
     links: {
-      github: "https://github.com/example/chronos-db",
+      github: "https://github.com/ajaRyan/Mango_MicroServices",
     },
   },
   {
-    slug: "nexus-cloud-console",
-    title: "Nexus Orchestration Suite",
-    tagline: "Collaborative multi-cloud infrastructure orchestration and deployment control plane.",
-    category: "Full-Stack",
+    slug: "bulky-mvc",
+    title: "Bulky Book Store (MVC)",
+    tagline: "N-tier ASP.NET Core MVC e-commerce platform using Repository, Unit of Work, and ASP.NET Identity.",
+    category: "Full-Stack Web",
     featured: true,
-    period: "2023",
-    role: "Full-Stack Tech Lead",
-    summary: "Production management console empowering engineering teams to coordinate ephemeral test environments and Kubernetes cluster states.",
-    problem: "Engineers relied on brittle shell scripts and manual kubectl invocations, causing drift between preview staging and production clusters.",
-    solution: "Built a reactive control plane with optimistic UI updates, WebSocket reconciliation streams, and declarative state validation.",
+    period: "2025 - 2026",
+    role: "Full-Stack .NET Developer (Course + Extensions)",
+    summary:
+      "My first ASP.NET Core MVC web application built from a guided .NET course and extended with completed user-role management, security hardening, and catalog filtering.",
+    problem:
+      "E-commerce storefronts require clear separation between domain models, EF Core data access, and role-restricted admin/customer workflows.",
+    solution:
+      "Organized the solution into Models, Utility, DataAccess (Repository + Unit of Work), and Web layers with ASP.NET Identity role seeding, session-backed shopping cart, and order management.",
     architectureDetails: [
-      "Next.js App Router frontend with real-time WebSockets synchronized via Redis PubSub",
-      "Deterministic state machine validating multi-tier environment spin-ups",
-      "Role-Based Access Control (RBAC) with audit logs persisted across all mutations",
+      "4-project N-tier solution isolating domain entities, utilities, EF Core repositories, and MVC controllers/views",
+      "ASP.NET Core Identity with role-based Admin and Customer areas plus external OAuth login configuration",
+      "Server-side shopping cart session tracking and multi-step order status lifecycle",
+      "Automated EF Core database initializer and role seeding on startup",
     ],
     metrics: [
-      { label: "Provisioning Time", value: "< 45s" },
-      { label: "Deployment Failures", value: "-78%" },
-      { label: "Active Nodes", value: "4,500+" },
+      { label: "Solution", value: "4 Projects" },
+      { label: "Pattern", value: "Repo + UoW" },
+      { label: "Routing", value: "MVC Areas" },
+      { label: "Migrations", value: "17 EF Core" },
     ],
-    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Go", "Kubernetes", "WebSockets"],
+    techStack: [
+      "C#",
+      "ASP.NET Core MVC",
+      "Razor Pages",
+      "Entity Framework Core",
+      "ASP.NET Identity",
+      "SQL Server",
+    ],
     links: {
-      github: "https://github.com/example/nexus-orchestration",
-      live: "https://nexus-preview.example.com",
+      github: "https://github.com/ajaRyan/Bulky_MVC",
     },
   },
   {
-    slug: "atlas-query-builder",
-    title: "Atlas GraphQL Gateway",
-    tagline: "Federated schema stitching proxy with automated query cost budgeting.",
-    category: "Developer Tooling",
+    slug: "fake-money-hunter",
+    title: "Fake Money Hunter",
+    tagline: "2D counterfeit-banknote inspection game developed in Unity 6 with a five-person team.",
+    category: "Game Development",
     featured: false,
-    period: "2022",
-    role: "Backend Engineer",
-    summary: "High-performance API gateway consolidating 18 disparate backend microservices into a unified federated GraphQL schema.",
-    problem: "Frontend teams wrestled with over-fetching and cascading N+1 network requests across microservices.",
-    solution: "Constructed a proxy caching layer with automatic query complexity analysis and DataLoader batching.",
+    period: "2025",
+    role: "Gameplay Programmer (Team of 5)",
+    summary:
+      "Collaborative 2D Unity game where players inspect banknotes, separate counterfeit bills from genuine currency, and store verified cash in a vault across progressive stages.",
+    problem:
+      "Teaching players to recognize counterfeit currency traits works best through tactile drag-and-drop inspection tools rather than static reading.",
+    solution:
+      "Built interactive drag-and-drop banknote inspection, UV-style scanner mechanics, vault drop slots, and audio feedback in C# inside Unity 6 using Universal Render Pipeline (URP).",
     architectureDetails: [
-      "AST parse tree traversal calculating computational cost prior to resolver execution",
-      "Distributed cache warming layer backed by Redis cluster",
+      "EventSystem-driven UI drag-and-drop interactions (IBeginDragHandler, IDragHandler, IEndDragHandler, IDropHandler)",
+      "Multi-branch Git workflow coordinating gameplay programmers, UI/game designers, and audio composer",
+      "AudioMixer volume controls, alert popups, and multi-scene level progression",
     ],
     metrics: [
-      { label: "P95 Response", value: "24ms" },
-      { label: "Network Trips", value: "-85%" },
+      { label: "Team Size", value: "5 Members" },
+      { label: "Engine", value: "Unity 6" },
+      { label: "Pipeline", value: "URP 2D" },
+      { label: "Role", value: "Co-Programmer" },
     ],
-    techStack: ["TypeScript", "Node.js", "GraphQL", "Redis", "OpenTelemetry"],
+    techStack: ["Unity 6", "C#", "URP", "Input System", "uGUI"],
     links: {
-      github: "https://github.com/example/atlas-gateway",
+      github: "https://github.com/ajaRyan/Fake-Money-Hunter-Project",
     },
   },
 ];

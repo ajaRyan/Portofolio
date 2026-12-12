@@ -13,9 +13,10 @@ export function ProjectsFilter({ projects }: ProjectsFilterProps) {
 
   const categories = [
     "All",
-    "Distributed Systems",
-    "Full-Stack",
-    "Developer Tooling",
+    "Mobile Cross-Platform",
+    "Backend & Microservices",
+    "Full-Stack Web",
+    "Game Development",
   ];
 
   const filteredProjects =

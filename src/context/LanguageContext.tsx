@@ -9,6 +9,7 @@ export interface Translations {
     about: string;
     skills: string;
     services: string;
+    projects: string;
     experience: string;
     contact: string;
     brandSuffix: string;
@@ -71,6 +72,11 @@ export interface Translations {
       description: string;
     }[];
   };
+  projects: {
+    badge: string;
+    heading: string;
+    description: string;
+  };
   experience: {
     heading: string;
     subheading: string;
@@ -103,6 +109,7 @@ const translations: Record<Language, Translations> = {
       about: "About",
       skills: "Capabilities",
       services: "Services",
+      projects: "Projects",
       experience: "Experience",
       contact: "Contact",
       brandSuffix: "/ portfolio",
@@ -202,6 +209,12 @@ const translations: Record<Language, Translations> = {
         },
       ],
     },
+    projects: {
+      badge: "Selected Work",
+      heading: "Featured Projects",
+      description:
+        "Public repositories spanning cross-platform mobile, ASP.NET Core backends, full-stack MVC web apps, and collaborative game development.",
+    },
     experience: {
       heading: "Engineering Track Record",
       subheading:
@@ -288,6 +301,7 @@ const translations: Record<Language, Translations> = {
       about: "Tentang",
       skills: "Kapabilitas",
       services: "Layanan",
+      projects: "Proyek",
       experience: "Pengalaman",
       contact: "Kontak",
       brandSuffix: "/ portofolio",
@@ -386,6 +400,12 @@ const translations: Record<Language, Translations> = {
             "Audit arsitektur software, strategi refaktorisasi, dan panduan clean code untuk membantu tim membangun kode yang skalabel, mudah diuji, dan terawat.",
         },
       ],
+    },
+    projects: {
+      badge: "Karya Pilihan",
+      heading: "Proyek Unggulan",
+      description:
+        "Repositori publik mencakup mobile lintas platform, backend ASP.NET Core, aplikasi web MVC full-stack, dan pengembangan game tim.",
     },
     experience: {
       heading: "Rekam Jejak Rekayasa",
