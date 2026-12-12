@@ -54,8 +54,8 @@ test("projects data uses real repositories without placeholder links", () => {
   assert.match(source, /https:\/\/github\.com\/ajaRyan\//);
 });
 
-test("required public static assets exist", () => {
-  assert.equal(fs.existsSync(path.join(rootDir, "public", "File", "CV-DEFRIAN_AIDI.pdf")), true);
+test("required public static assets exist and personal CV PDF is removed", () => {
+  assert.equal(fs.existsSync(path.join(rootDir, "public", "File", "CV-DEFRIAN_AIDI.pdf")), false);
   assert.equal(fs.existsSync(path.join(rootDir, "public", "images", "AboutMeImage.jpg")), true);
 });
 
@@ -80,7 +80,7 @@ test("static export contains home, 404, and all project case study pages", async
     }
 
     const cvRes = await fetch(`http://127.0.0.1:${port}/File/CV-DEFRIAN_AIDI.pdf`);
-    assert.equal(cvRes.status, 200);
+    assert.equal(cvRes.status, 404);
 
     const missingRes = await fetch(`http://127.0.0.1:${port}/does-not-exist`);
     assert.equal(missingRes.status, 404);

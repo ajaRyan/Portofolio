@@ -41,11 +41,11 @@ Branch: `modernisasi`
 4. **Data Proyek Nyata, Section `#projects`, dan Test (`bbbff8e`)**
    - Mengganti 4 studi kasus fiktif (`StrataStream`, `ChronosDB`, `Nexus`, `Atlas`) di `src/data/projects.ts` dengan 4 proyek nyata Anda (`NuSify / Lapak Digital Mobile`, `Mango Microservices E-Commerce`, `Bulky Book Store (MVC)`, `Fake Money Hunter`) tanpa angka/klaim fiktif.
    - Menampilkan kembali komponen `ProjectsFilter` lewat `ProjectsSection` (`#projects`) di `src/app/page.tsx` dan menambahkan tautan navigasi `Projects` di `Navbar.tsx` (EN/ID).
-   - Menambahkan test suite `tests/portfolio.test.mjs` (`npm test`) untuk memvalidasi integritas data, keberadaan aset statis (`CV-DEFRIAN_AIDI.pdf`, `AboutMeImage.jpg`), dan respons HTTP export statis di folder `out/`.
+   - Menambahkan test suite `tests/portfolio.test.mjs` (`npm test`) untuk memvalidasi integritas data, keberadaan aset gambar (`AboutMeImage.jpg`), dan respons HTTP export statis di folder `out/` (serta memastikan file CV pribadi tidak ikut ter-publish).
 
 ## Hal yang Perlu Dites Manual oleh Pemilik Repo
 
 1. **Cabut Token Canva MCP:** Buka pengaturan aplikasi terhubung di akun Canva Anda dan cabut akses sesi OAuth lama yang sempat ter-commit di `b976303`. (Jika ingin repo ini menjadi publik dengan riwayat bersih, lakukan pembersihan history git sebelum push ke `main`.)
 2. **Tampilan Visual di Browser (Desktop & Mobile):** Jalankan `npm run dev` lalu periksa langsung layout Light/Dark theme, toggle bahasa EN/ID, filter kategori proyek, drawer menu mobile, dan halaman `/projects/<slug>` + `/404`.
-3. **Verifikasi Gambar Profil & CV:** Pastikan foto di `public/images/AboutMeImage.jpg` dan dokumen `public/File/CV-DEFRIAN_AIDI.pdf` merupakan versi terbaru sebelum deploy ke GitHub Pages atau Cloudflare.
+3. **Verifikasi Gambar Profil (dan CV Opsional Tanpa Nomor Pribadi):** Pastikan foto di `public/images/AboutMeImage.jpg` sesuai sebelum deploy; fitur Download CV sengaja dinonaktifkan (`cvUrl: undefined`) dan file PDF CV dihapus karena berisi nomor HP pribadi.
 4. **Screenshot untuk README:** Ambil screenshot aktual halaman utama (Light & Dark), section Projects, dan halaman Case Study untuk menggantikan placeholder di `README.md`.

@@ -4,7 +4,7 @@ export interface AboutMeData {
   title: string;
   subtitle: string;
   bioParagraphs: string[];
-  cvUrl: string;
+  cvUrl?: string;
   avatarUrl: string;
   fallbackAvatarUrl: string;
 }
@@ -13,7 +13,7 @@ export class AboutMeProfile {
   title: string;
   subtitle: string;
   bioParagraphs: string[];
-  cvUrl: string;
+  cvUrl?: string;
   avatarUrl: string;
   fallbackAvatarUrl: string;
 
@@ -65,7 +65,8 @@ export const aboutMeData = new AboutMeProfile({
     "I am a software developer based in Batam, Indonesia, focused on building multi-platform applications across mobile, desktop, and web environments. My primary stack centers on Kotlin and Jetpack Compose for native and cross-platform mobile solutions, paired with C# and the .NET ecosystem for desktop tools and backend APIs. Whether building declarative interfaces or structuring modular business logic, I emphasize clean architecture, predictable data flow, and minimal external bloat.",
     "My technical discipline grew through intensive training for Indonesia's Vocational Skills Competition (LKS) in IT Software Solutions for Business, where speed, precision, and solid software architecture were critical. Through my work with Skynet Indonesia Madani and vocational projects, I have built customer subscription applications, technician field management tools, and real-time training monitoring software. I aim to turn practical requirements into reliable, maintainable code that serves real users.",
   ],
-  cvUrl: "/File/CV-DEFRIAN_AIDI.pdf",
+  // Download CV temporarily disabled to prevent publishing personal phone details.
+  cvUrl: undefined,
   avatarUrl: "/images/AboutMeImage.jpg", // Local image path configurable by user
   fallbackAvatarUrl: DEFAULT_AI_EDITORIAL_PORTRAIT,
 });

@@ -96,18 +96,20 @@ export function AboutMeSection() {
             </p>
           </div>
 
-          {/* Download CV Button CTA */}
-          <div className="pt-2">
-            <a
-              href={aboutMeData.cvUrl}
-              download="CV-DEFRIAN_AIDI.pdf"
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 min-h-[44px] rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-medium text-sm transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:ring-offset-2 shadow-sm"
-              aria-label={t.about.downloadCvAria}
-            >
-              <Download className="w-4 h-4" />
-              <span>{t.about.downloadCv}</span>
-            </a>
-          </div>
+          {/* Download CV Button CTA (disabled when cvUrl is unset) */}
+          {aboutMeData.cvUrl && (
+            <div className="pt-2">
+              <a
+                href={aboutMeData.cvUrl}
+                download="CV-DEFRIAN_AIDI.pdf"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 min-h-[44px] rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-medium text-sm transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:ring-offset-2 shadow-sm"
+                aria-label={t.about.downloadCvAria}
+              >
+                <Download className="w-4 h-4" />
+                <span>{t.about.downloadCv}</span>
+              </a>
+            </div>
+          )}
         </div>
       </div>
 
