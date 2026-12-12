@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 
 interface TechLogoProps {
   id: string;
@@ -40,11 +41,12 @@ export function TechLogo({ id, name, className = "w-5 h-5", iconPath }: TechLogo
   // 1. Render custom image icon if provided or mapped
   if (targetIcon) {
     return (
-      <img
+      <Image
         src={targetIcon}
         alt={name}
+        width={48}
+        height={48}
         className={`${className} max-w-full max-h-full object-contain shrink-0 select-none`}
-        loading="lazy"
         onError={() => setImgError(true)}
       />
     );

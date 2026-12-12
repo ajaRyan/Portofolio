@@ -25,15 +25,6 @@ export function CircularProgress({
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (percentage / 100) * circumference;
 
-  // Short monogram or abbreviation if no custom icon SVG path is provided
-  const initials = name
-    .split(/[\s.&]+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join("")
-    .toUpperCase();
-
   return (
     <div className="flex flex-col items-center text-center group">
       {/* Circle Container with SVG Progress Indicator */}

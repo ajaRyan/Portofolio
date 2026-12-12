@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Project } from "@/data/projects";
-import { ArrowRight, ArrowUpRight, Cpu, Layers } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Layers } from "lucide-react";
 
 interface ProjectCardProps {
   project: Project;

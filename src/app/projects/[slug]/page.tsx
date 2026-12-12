@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Metadata } from "next";
 import { projects } from "@/data/projects";
-import { ArrowLeft, ArrowUpRight, CheckCircle2, Cpu, HardDrive, ShieldCheck, Terminal } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, CheckCircle2, Cpu, ShieldCheck, Terminal } from "lucide-react";
 
 interface Props {
   params: Promise<{ slug: string }>;

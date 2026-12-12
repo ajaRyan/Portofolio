@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useSyncExternalStore } from "react";
 
 export type Language = "en" | "id";
 
@@ -480,34 +480,52 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 const STORAGE_KEY = "portfolio_language_preference";
+const LANGUAGE_CHANGE_EVENT = "portfolio-language-change";
+
+function subscribeToLanguage(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener(LANGUAGE_CHANGE_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(LANGUAGE_CHANGE_EVENT, callback);
+  };
+}
+
+function getClientLanguageSnapshot(): Language {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored === "en" || stored === "id") {
+      return stored;
+    }
+    const browserLang = navigator.language?.toLowerCase() || "";
+    if (browserLang.startsWith("id")) {
+      return "id";
+    }
+  } catch {
+    // Fallback gracefully if localStorage is unavailable
+  }
+  return "en";
+}
+
+function getServerLanguageSnapshot(): Language {
+  return "en";
+}
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<Language>("en");
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY) as Language | null;
-      if (stored === "en" || stored === "id") {
-        setLanguageState(stored);
-      } else {
-        const browserLang = navigator.language?.toLowerCase() || "";
-        if (browserLang.startsWith("id")) {
-          setLanguageState("id");
-        }
-      }
-    } catch {
-      // Fallback gracefully if localStorage is unavailable
-    }
-    setMounted(true);
-  }, []);
+  const language = useSyncExternalStore(
+    subscribeToLanguage,
+    getClientLanguageSnapshot,
+    getServerLanguageSnapshot
+  );
 
   const setLanguage = (lang: Language) => {
-    setLanguageState(lang);
     try {
       localStorage.setItem(STORAGE_KEY, lang);
     } catch {
       // Ignore write errors
+    }
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new Event(LANGUAGE_CHANGE_EVENT));
     }
     if (typeof document !== "undefined") {
       document.documentElement.lang = lang;
@@ -520,10 +538,10 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   // Sync document language attribute on state changes
   useEffect(() => {
-    if (mounted && typeof document !== "undefined") {
+    if (typeof document !== "undefined") {
       document.documentElement.lang = language;
     }
-  }, [language, mounted]);
+  }, [language]);
 
   const value: LanguageContextType = {
     language,

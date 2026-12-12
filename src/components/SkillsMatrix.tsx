@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useId } from "react";
-import { starterPacks, StarterPack, Technology } from "@/data/skills";
+import { starterPacks } from "@/data/skills";
 import { TechLogo } from "./TechLogo";
 import { Search, ChevronLeft, ChevronRight, Layers, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";

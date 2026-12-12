@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { profile } from "@/data/profile";
 import { useLanguage } from "@/context/LanguageContext";
@@ -17,7 +17,16 @@ export function EmailCopyButton({
   showAddress = true,
 }: EmailCopyButtonProps) {
   const [copied, setCopied] = useState(false);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { t } = useLanguage();
+
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+    };
+  }, []);
 
   const handleCopy = async () => {
     let success = false;
@@ -46,7 +55,10 @@ export function EmailCopyButton({
     }
 
     setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+    }
+    timeoutRef.current = setTimeout(() => setCopied(false), 2500);
   };
 
   const baseStyles =

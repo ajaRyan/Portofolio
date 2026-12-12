@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { profile } from "@/data/profile";
 import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
