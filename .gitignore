@@ -52,6 +52,9 @@ yarn-error.log*
 .wrangler_config/
 .wrangler_cache/
 
+# MCP local auth cache (never commit OAuth tokens)
+.mcp-auth/
+
 # layout & screenshot artifacts (jika disimpan di folder tertentu)
 # layouts/
 # *.png
