@@ -23,6 +23,7 @@ export interface Project {
   architectureDetails: string[];
   metrics: ProjectMetric[];
   techStack: string[];
+  coverImage?: string;
   links: {
     github?: string;
     live?: string;
@@ -64,6 +65,7 @@ export const projects: Project[] = [
       "Navigation Compose",
       "Material 3",
     ],
+    coverImage: "/projects/nusify-mockup.jpg",
     links: {
       github: "https://github.com/ajaRyan/Lapak_Digital_MobileApp",
     },
@@ -102,6 +104,7 @@ export const projects: Project[] = [
       "SQL Server",
       "Stripe (Test Mode)",
     ],
+    coverImage: "/projects/mango-mockup.jpg",
     links: {
       github: "https://github.com/ajaRyan/Mango_MicroServices",
     },
@@ -140,6 +143,7 @@ export const projects: Project[] = [
       "ASP.NET Identity",
       "SQL Server",
     ],
+    coverImage: "/projects/bulky-mvc-mockup.jpg",
     links: {
       github: "https://github.com/ajaRyan/Bulky_MVC",
     },
@@ -170,6 +174,7 @@ export const projects: Project[] = [
       { label: "Role", value: "Co-Programmer" },
     ],
     techStack: ["Unity 6", "C#", "URP", "Input System", "uGUI"],
+    coverImage: "/projects/fake-money-hunter-mockup.jpg",
     links: {
       github: "https://github.com/ajaRyan/Fake-Money-Hunter-Project",
     },
