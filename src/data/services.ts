@@ -27,36 +27,36 @@ export const services: ServiceItem[] = [
   new ServiceItem(
     "mobile-development",
     "Mobile App Development",
-    "Robust multi-platform and native mobile applications crafted with Kotlin and React Native, featuring offline caching, smooth 60fps animations, and native bridging.",
+    "Cross-platform and native Android applications built with Kotlin Multiplatform and Jetpack Compose, with Ktor networking and encrypted local storage.",
     "Smartphone",
-    ["Kotlin", "React Native", "Android", "iOS"]
+    ["Kotlin", "Kotlin Multiplatform", "Jetpack Compose", "Ktor"]
   ),
   new ServiceItem(
     "desktop-development",
     "Desktop Software Solutions",
-    "Reliable cross-environment desktop business applications engineered with C# and the .NET ecosystem, designed for performance, local data integrity, and system ergonomics.",
+    "Reliable desktop business applications engineered with C# and the .NET ecosystem, designed for local data integrity and daily operational workflows.",
     "Monitor",
-    ["C#", ".NET", "WPF", "MAUI"]
+    ["C#", ".NET", "Windows Desktop", "SQL Server"]
   ),
   new ServiceItem(
     "backend-api",
-    "Backend & ASP.NET Web API",
-    "Scalable, type-safe RESTful and event-driven backend services powered by ASP.NET Web API in C# and PostgreSQL, structured around clean architecture principles.",
+    "Backend & ASP.NET Core",
+    "Type-safe RESTful APIs and microservices built with ASP.NET Core in C#, Entity Framework Core, and SQL Server using clean architecture.",
     "Server",
-    ["ASP.NET Web API", "C#", "PostgreSQL", "REST APIs"]
+    ["ASP.NET Core", "C#", "SQL Server", "EF Core"]
   ),
   new ServiceItem(
     "ui-engineering",
-    "UI Systems & Design Systems",
-    "Systematic design token implementations, accessible components compliant with WCAG standards, and crafted fluid interfaces with clean micro-interactions.",
+    "UI Systems & Responsive Web",
+    "Semantic HTML5, responsive CSS, Tailwind CSS design tokens, and accessible components that meet WCAG contrast and keyboard standards.",
     "Layout",
-    ["Design Systems", "Tailwind CSS", "WCAG AA", "Framer Motion"]
+    ["HTML5", "CSS3", "Tailwind CSS", "WCAG AA"]
   ),
   new ServiceItem(
     "architecture-consulting",
     "Systems & Clean Architecture",
-    "Architectural audits, refactoring strategies, and clean code guidance to help development teams build scalable, testable, and maintainable software codebases.",
+    "Structured layering, MVI and Repository patterns, and automated tests to keep web and mobile codebases maintainable.",
     "Layers",
-    ["Clean Architecture", "Code Auditing", "Database Tuning", "System Design"]
+    ["Clean Architecture", "MVI", "Repository Pattern", "xUnit"]
   ),
 ];

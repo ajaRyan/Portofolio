@@ -29,6 +29,7 @@ const LOCAL_ICON_MAP: Record<string, string> = {
   "jetpack-compose": "/icons/JetpackCompose.png",
   jetpackcompose: "/icons/JetpackCompose.png",
   kotlin: "/icons/Kotlin.png",
+  "kotlin-multiplatform": "/icons/Kotlin.png",
 };
 
 export function TechLogo({ id, name, className = "w-5 h-5", iconPath }: TechLogoProps) {
@@ -110,12 +111,30 @@ export function TechLogo({ id, name, className = "w-5 h-5", iconPath }: TechLogo
           <path d="M4.5 17.5l7.5 4 7.5-4L12 14l-7.5 3.5z" fill="#FFA000" />
         </svg>
       );
+    case "go":
     case "golang":
       return (
         <svg viewBox="0 0 24 24" className={className} fill="none">
           <path
             d="M2.5 12c0-5 3.5-8.5 9.5-8.5 4 0 7 1.5 8.5 4.5l-3 2c-1-2-2.5-3-5.5-3-4 0-6 2.5-6 5s2 5 6 5c2 0 3.5-.8 4.5-2h-4.5v-3.5h8v7c-2 2.5-5 3.5-8 3.5-6 0-9.5-3.5-9.5-8.5z"
             fill="#00ADD8"
+          />
+        </svg>
+      );
+    case "sql-server":
+      return (
+        <svg viewBox="0 0 24 24" className={className} fill="none" stroke="#CC2927" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <ellipse cx="12" cy="5.5" rx="7.5" ry="2.8" />
+          <path d="M4.5 5.5v6.5c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8V5.5" />
+          <path d="M4.5 12v6.5c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8V12" />
+        </svg>
+      );
+    case "git":
+      return (
+        <svg viewBox="0 0 24 24" className={className} fill="none">
+          <path
+            d="M21.62 11.11 12.89 2.38a1.29 1.29 0 0 0-1.82 0L9.26 4.19l2.29 2.29a1.53 1.53 0 0 1 1.94 1.95l2.21 2.21a1.53 1.53 0 1 1-.92.86l-2.06-2.06v5.42a1.53 1.53 0 1 1-1.26-.04V9.34a1.53 1.53 0 0 1-.83-2.01L8.38 5.08 2.38 11.08a1.29 1.29 0 0 0 0 1.82l8.73 8.73a1.29 1.29 0 0 0 1.82 0l8.69-8.69a1.29 1.29 0 0 0 0-1.83z"
+            fill="#F05032"
           />
         </svg>
       );

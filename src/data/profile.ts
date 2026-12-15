@@ -16,10 +16,10 @@ export interface Profile {
 
 export const profile: Profile = {
   name: "Defrian Aidi Ansyah",
-  role: "Beginner Software Developer & Systems Architect",
-  headline: "Building high-performance distributed systems, resilient cloud infrastructure, and craft-driven Software applications.",
-  location: "Riau Islands, Indonesia",
-  availability: "Available for select Junior engineering roles & architectural consulting",
+  role: "Junior Software Developer",
+  headline: "Building multi-platform business software across .NET backends, Kotlin Multiplatform mobile apps, and modern web interfaces.",
+  location: "Batam, Riau Islands, Indonesia",
+  availability: "Open to Junior Software Developer roles & project collaborations",
   email: "defrian.aidi.a@gmail.com",
   socials: {
     github: "https://github.com/ajaRyan",
@@ -27,8 +27,8 @@ export const profile: Profile = {
     instagram: "https://www.instagram.com/defrian.aidi/",
   },
   bioSummary: [
-    "Creating high-quality software solutions for business applications.",
-    "Building multi-platform business software across desktop (C#), native mobile (Kotlin), and modern web (TypeScript/JavaScript).",
-    "Currently learning clean architecture for maintainable web and mobile applications, as well as studying Python.",
+    "Creating practical software solutions for business applications.",
+    "Building multi-platform software across .NET / C# backends, Kotlin Multiplatform mobile apps, and React web interfaces.",
+    "Currently learning PHP, Laravel, and Go alongside clean architecture for maintainable web and mobile apps.",
   ],
 };

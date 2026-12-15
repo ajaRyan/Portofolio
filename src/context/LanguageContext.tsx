@@ -121,9 +121,9 @@ const translations: Record<Language, Translations> = {
       headline: "Engineering resilient distributed backends and craft-driven Software applications.",
       greetingIntro: "Hi, I’m",
       greetingRole: "I am a Software Engineer with a passion for building high-quality products.",
-      focus01: "Creating high-quality software solutions for business applications.",
-      focus02: "Building multi-platform business software across desktop (C#), native mobile (Kotlin), and modern web (TypeScript/JavaScript).",
-      focus03: "Currently learning clean architecture for maintainable web and mobile applications, as well as studying Python.",
+      focus01: "Creating practical software solutions for business applications.",
+      focus02: "Building multi-platform software across .NET / C# backends, Kotlin Multiplatform mobile apps, and React web interfaces.",
+      focus03: "Currently learning PHP, Laravel, and Go alongside clean architecture for maintainable web and mobile apps.",
       focusTag01: "01 // Focus",
       focusTag02: "02 // Focus",
       focusTag03: "03 // Focus",
@@ -149,10 +149,10 @@ const translations: Record<Language, Translations> = {
       description:
         "Curated technology starter kits configured for real production systems. Select any technology icon to inspect runtime roles, type systems, and architectural decisions.",
       searchLabel: "Search starter packs & technologies",
-      searchPlaceholder: "Type your favorite stack (e.g. Next.js, Mobile, Docker)...",
+      searchPlaceholder: "Type a technology (e.g. C#, Kotlin, React, SQL Server)...",
       clearSearchAria: "Clear search input",
       noResultsTitle: "No starter packs found matching",
-      noResultsHint: 'Try searching for terms like "Next.js", "React Native", "Go", or "PostgreSQL".',
+      noResultsHint: 'Try searching for terms like "C#", "Kotlin", "React", or "ASP.NET".',
       resetFilter: "Reset filter",
       inspectHint: "Click any technology icon below to inspect architecture details",
       hideDetail: "Hide",
@@ -177,31 +177,31 @@ const translations: Record<Language, Translations> = {
           id: "mobile-development",
           title: "Mobile App Development",
           description:
-            "Robust multi-platform and native mobile applications crafted with Kotlin and React Native, featuring offline caching, smooth 60fps animations, and native bridging.",
+            "Cross-platform and native Android applications built with Kotlin Multiplatform and Jetpack Compose, with Ktor networking and encrypted local storage.",
         },
         {
           id: "desktop-development",
           title: "Desktop Software Solutions",
           description:
-            "Reliable cross-environment desktop business applications engineered with C# and the .NET ecosystem, designed for performance, local data integrity, and system ergonomics.",
+            "Reliable desktop business applications engineered with C# and the .NET ecosystem, designed for local data integrity and daily operational workflows.",
         },
         {
           id: "backend-api",
-          title: "Backend & ASP.NET Web API",
+          title: "Backend & ASP.NET Core",
           description:
-            "Scalable, type-safe RESTful and event-driven backend services powered by ASP.NET Web API in C# and PostgreSQL, structured around clean architecture principles.",
+            "Type-safe RESTful APIs and microservices built with ASP.NET Core in C#, Entity Framework Core, and SQL Server using clean architecture.",
         },
         {
           id: "ui-engineering",
-          title: "UI Systems & Design Systems",
+          title: "UI Systems & Responsive Web",
           description:
-            "Systematic design token implementations, accessible components compliant with WCAG standards, and crafted fluid interfaces with clean micro-interactions.",
+            "Semantic HTML5, responsive CSS, Tailwind CSS design tokens, and accessible components that meet WCAG contrast and keyboard standards.",
         },
         {
           id: "architecture-consulting",
           title: "Systems & Clean Architecture",
           description:
-            "Architectural audits, refactoring strategies, and clean code guidance to help development teams build scalable, testable, and maintainable software codebases.",
+            "Structured layering, MVI and Repository patterns, and automated tests to keep web and mobile codebases maintainable.",
         },
       ],
     },
@@ -311,9 +311,9 @@ const translations: Record<Language, Translations> = {
       headline: "Mengembangkan backend terdistribusi yang tangguh dan aplikasi software berstandar tinggi.",
       greetingIntro: "Halo, saya",
       greetingRole: "Saya seorang Software Engineer dengan dedikasi tinggi membangun produk software berkualitas.",
-      focus01: "Menciptakan solusi software berkualitas tinggi untuk aplikasi bisnis.",
-      focus02: "Membangun software bisnis multi-platform di desktop (C#), mobile native (Kotlin), dan web modern (TypeScript/JavaScript).",
-      focus03: "Sedang mendalami clean architecture untuk aplikasi web dan mobile yang mudah dirawat, serta mempelajari Python.",
+      focus01: "Menciptakan solusi software praktis untuk aplikasi bisnis.",
+      focus02: "Membangun software multi-platform di backend .NET / C#, aplikasi mobile Kotlin Multiplatform, dan antarmuka web React.",
+      focus03: "Sedang mempelajari PHP, Laravel, dan Go bersama clean architecture untuk aplikasi web dan mobile yang mudah dirawat.",
       focusTag01: "01 // Fokus",
       focusTag02: "02 // Fokus",
       focusTag03: "03 // Fokus",
@@ -339,10 +339,10 @@ const translations: Record<Language, Translations> = {
       description:
         "Paket fondasi teknologi pilihan yang dikonfigurasi untuk sistem produksi nyata. Pilih ikon teknologi mana pun untuk memeriksa peran runtime, sistem tipe data, dan keputusan arsitektur.",
       searchLabel: "Cari paket fondasi & teknologi",
-      searchPlaceholder: "Ketik teknologi pilihan Anda (mis. Next.js, Mobile, Docker)...",
+      searchPlaceholder: "Ketik teknologi (mis. C#, Kotlin, React, SQL Server)...",
       clearSearchAria: "Hapus pencarian",
       noResultsTitle: "Tidak ada paket yang sesuai dengan",
-      noResultsHint: 'Coba cari istilah seperti "Next.js", "React Native", "Go", atau "PostgreSQL".',
+      noResultsHint: 'Coba cari istilah seperti "C#", "Kotlin", "React", atau "ASP.NET".',
       resetFilter: "Atur Ulang Filter",
       inspectHint: "Klik ikon teknologi di bawah untuk melihat rincian arsitektur",
       hideDetail: "Tutup",
@@ -367,31 +367,31 @@ const translations: Record<Language, Translations> = {
           id: "mobile-development",
           title: "Pengembangan Aplikasi Mobile",
           description:
-            "Aplikasi mobile native dan multi-platform yang kokoh dengan Kotlin dan React Native, dilengkapi caching offline, animasi halus 60fps, dan integrasi native.",
+            "Aplikasi mobile lintas platform dan Android native menggunakan Kotlin Multiplatform dan Jetpack Compose, lengkap dengan Ktor dan penyimpanan lokal terenkripsi.",
         },
         {
           id: "desktop-development",
           title: "Solusi Software Desktop",
           description:
-            "Aplikasi bisnis desktop lintas sistem operasi yang andal menggunakan C# dan ekosistem .NET, dirancang untuk performa, integritas data lokal, dan ergonomi sistem.",
+            "Aplikasi bisnis desktop yang andal menggunakan C# dan ekosistem .NET, dirancang untuk integritas data lokal dan alur operasional harian.",
         },
         {
           id: "backend-api",
-          title: "Backend & ASP.NET Web API",
+          title: "Backend & ASP.NET Core",
           description:
-            "Layanan backend RESTful dan event-driven yang skalabel serta type-safe menggunakan ASP.NET Web API (C#) dan PostgreSQL, terstruktur dengan prinsip clean architecture.",
+            "RESTful API dan mikroservis yang type-safe menggunakan ASP.NET Core (C#), Entity Framework Core, dan SQL Server dengan prinsip clean architecture.",
         },
         {
           id: "ui-engineering",
-          title: "Sistem UI & Design Systems",
+          title: "Sistem UI & Web Responsif",
           description:
-            "Implementasi design token sistematis, komponen ramah aksesibilitas sesuai standar WCAG, serta antarmuka dinamis dengan mikro-interaksi yang rapi.",
+            "HTML5 semantik, CSS responsif, design token Tailwind CSS, dan komponen ramah aksesibilitas sesuai standar kontras dan navigasi keyboard WCAG.",
         },
         {
           id: "architecture-consulting",
           title: "Arsitektur Sistem & Clean Code",
           description:
-            "Audit arsitektur software, strategi refaktorisasi, dan panduan clean code untuk membantu tim membangun kode yang skalabel, mudah diuji, dan terawat.",
+            "Struktur layer yang rapi, pola MVI dan Repository, serta pengujian otomatis agar codebase web dan mobile mudah dirawat.",
         },
       ],
     },
