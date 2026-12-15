@@ -81,13 +81,6 @@ export interface Translations {
   experience: {
     heading: string;
     subheading: string;
-    items: {
-      role: string;
-      company: string;
-      location: string;
-      description: string;
-      keyContributions: string[];
-    }[];
   };
   contact: {
     badge: string;
@@ -221,68 +214,6 @@ const translations: Record<Language, Translations> = {
       heading: "Engineering Track Record",
       subheading:
         "Hands-on software development track across cross-platform mobile, desktop systems, and competitive enterprise engineering.",
-      items: [
-        {
-          role: "Mobile Software Engineer Intern",
-          company: "Skynet Indonesia Madani & SMKN 1 Batam",
-          location: "Riau Islands, Indonesia",
-          description:
-            "Engineering the cross-platform mobile client for NuSify to deliver company service features across Android and iOS.",
-          keyContributions: [
-            "Led technical execution for the mobile track, defining development priorities and core feature roadmaps.",
-            "Engineered shared business logic and UI using Kotlin Multiplatform (KMP) and Jetpack Compose Multiplatform.",
-            "Integrated networking and state layers using Ktor Client and Decompose for consistent cross-platform navigation.",
-          ],
-        },
-        {
-          role: "Mobile Software Engineer Intern",
-          company: "Skynet Indonesia Madani",
-          location: "Riau Islands, Indonesia",
-          description:
-            "Built MySkynet, a cross-platform self-service and field-operations app for ISP customers and technicians.",
-          keyContributions: [
-            "Implemented customer self-service modules including package status checking, in-app Wi-Fi speed diagnostics, and support ticket creation.",
-            "Built technician workflows to receive dispatched tickets based on PIC assignments and update real-time fulfillment statuses.",
-            "Integrated admin broadcast alerts and ticket escalation pipelines with backend REST services.",
-          ],
-        },
-        {
-          role: "Desktop Software Engineer Intern",
-          company: "SMKN 1 Batam & Skynet Indonesia Madani",
-          location: "Riau Islands, Indonesia",
-          description:
-            "Developed an automated proctoring desktop application to monitor remote LKS vocational training sessions from home.",
-          keyContributions: [
-            "Implemented client-side background monitoring routines to track webcam presence, keystroke activity, and active browser sessions.",
-            "Integrated automated violation detection with a progressive 2-strike warning and study penalty system.",
-            "Consumed backend REST APIs to stream student status telemetry and incident reports to instructor dashboards.",
-          ],
-        },
-        {
-          role: "LKS Competitor (IT Software Solutions for Business)",
-          company: "Vocational High School 1 Batam (SMKN 1)",
-          location: "Riau Islands & National, Indonesia",
-          description:
-            "Competed in the Vocational Skills Competition (LKS), winning 1st place in Riau Islands Province and reaching Top 7 as a National Finalist.",
-          keyContributions: [
-            "Awarded 1st Place (Champion) at LKS Provincial Level (Riau Islands) and competed as a Top 7 National Finalist in IT Software Solutions for Business.",
-            "Engineered multi-tier enterprise solutions combining C# / .NET desktop software, ASP.NET Core REST APIs, and native Android clients under strict time constraints.",
-            "Built offline-capable native Android applications without third-party dependencies using vanilla Android SDK, native HTTP handling, and SQLite.",
-          ],
-        },
-        {
-          role: "Software Developer Trainee (LKS Intensive Program)",
-          company: "SMKN 1 Batam",
-          location: "Riau Islands, Indonesia",
-          description:
-            "Completed a two-year intensive software engineering training program preparing for regional and national vocational competitions.",
-          keyContributions: [
-            "Trained across full-stack and multi-platform development using C#, ASP.NET Core, Kotlin, and Jetpack Compose.",
-            "Designed relational schemas and complex query workflows using Microsoft SQL Server and SSMS.",
-            "Studied microservices architecture patterns and clean code practices through mentored courses, applying principles to mock competition test projects.",
-          ],
-        },
-      ],
     },
     contact: {
       badge: "Direct Outreach",
@@ -414,68 +345,6 @@ const translations: Record<Language, Translations> = {
       heading: "Rekam Jejak Rekayasa",
       subheading:
         "Perjalanan langsung pengembangan software di bidang mobile multi-platform, sistem desktop, dan kompetisi rekayasa enterprise.",
-      items: [
-        {
-          role: "Mobile Software Engineer Intern",
-          company: "Skynet Indonesia Madani & SMKN 1 Batam",
-          location: "Kepulauan Riau, Indonesia",
-          description:
-            "Mengembangkan aplikasi mobile client multi-platform untuk NuSify guna menghadirkan layanan perusahaan di Android dan iOS.",
-          keyContributions: [
-            "Memimpin eksekusi teknis pada divisi mobile, menentukan prioritas pengembangan dan peta fitur utama.",
-            "Membangun logika bisnis dan antarmuka bersama menggunakan Kotlin Multiplatform (KMP) dan Jetpack Compose Multiplatform.",
-            "Mengintegrasikan lapisan jaringan dan status menggunakan Ktor Client dan Decompose untuk navigasi lintas platform yang konsisten.",
-          ],
-        },
-        {
-          role: "Mobile Software Engineer Intern",
-          company: "Skynet Indonesia Madani",
-          location: "Kepulauan Riau, Indonesia",
-          description:
-            "Membangun MySkynet, aplikasi self-service dan operasional lapangan lintas platform untuk pelanggan ISP dan teknisi.",
-          keyContributions: [
-            "Mengimplementasikan modul mandiri pelanggan termasuk pengecekan paket, diagnostik kecepatan Wi-Fi di aplikasi, dan pembuatan tiket bantuan.",
-            "Membangun alur kerja teknisi untuk menerima tiket tugas sesuai PIC dan memperbarui status penanganan secara real-time.",
-            "Mengintegrasikan siaran pemberitahuan admin dan eskalasi penanganan dengan backend REST API.",
-          ],
-        },
-        {
-          role: "Desktop Software Engineer Intern",
-          company: "SMKN 1 Batam & Skynet Indonesia Madani",
-          location: "Kepulauan Riau, Indonesia",
-          description:
-            "Mengembangkan aplikasi desktop pengawas otomatis untuk memantau sesi pelatihan vokasi LKS jarak jauh dari rumah.",
-          keyContributions: [
-            "Mengembangkan rutin pemantauan latar belakang di sisi klien untuk mendeteksi keberadaan webcam, aktivitas pengetikan, dan sesi browser aktif.",
-            "Mengintegrasikan deteksi pelanggaran otomatis dengan sistem peringatan bertahap 2 kali teguran dan penalti belajar.",
-            "Menghubungkan backend REST API untuk mengirim telemetri status siswa dan laporan pelanggaran ke dashboard instruktur.",
-          ],
-        },
-        {
-          role: "Peserta LKS (IT Software Solutions for Business)",
-          company: "SMKN 1 Batam",
-          location: "Kepulauan Riau & Nasional, Indonesia",
-          description:
-            "Berkompetisi pada Lomba Kompetensi Siswa (LKS), meraih Juara 1 tingkat Provinsi Kepulauan Riau dan lolos Top 7 Finalis Nasional.",
-          keyContributions: [
-            "Meraih Juara 1 (Medali Emas) LKS Tingkat Provinsi Kepulauan Riau dan melaju sebagai Top 7 Finalis Nasional bidang IT Software Solutions for Business.",
-            "Merekayasa solusi enterprise multi-tier menggabungkan software desktop C# / .NET, REST API ASP.NET Core, dan aplikasi Android native dalam batasan waktu ketat.",
-            "Membangun aplikasi Android native berkemampuan offline tanpa library pihak ketiga menggunakan vanilla Android SDK, native HTTP, dan SQLite.",
-          ],
-        },
-        {
-          role: "Trainee Software Developer (Program Intensif LKS)",
-          company: "SMKN 1 Batam",
-          location: "Kepulauan Riau, Indonesia",
-          description:
-            "Menyelesaikan program pelatihan intensif rekayasa perangkat lunak selama dua tahun untuk persiapan kompetisi vokasi regional dan nasional.",
-          keyContributions: [
-            "Berlatih pengembangan full-stack dan multi-platform dengan C#, ASP.NET Core, Kotlin, dan Jetpack Compose.",
-            "Merancang skema relasional dan alur kueri data kompleks menggunakan Microsoft SQL Server dan SSMS.",
-            "Mempelajari pola arsitektur mikroservis dan praktik clean code dengan bimbingan mentor melalui implementasi proyek uji kompetisi.",
-          ],
-        },
-      ],
     },
     contact: {
       badge: "Kontak Langsung",
