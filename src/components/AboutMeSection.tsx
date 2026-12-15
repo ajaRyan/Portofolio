@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
-import { Download, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { aboutMeData } from "@/data/about";
 import { CircularProgress } from "./CircularProgress";
 import { useLanguage } from "@/context/LanguageContext";
@@ -66,7 +66,7 @@ export function AboutMeSection() {
         </p>
       </div>
 
-      {/* 2. Middle Row: Arch Portrait Photo + Editorial Biography + Download CV */}
+      {/* Middle row: arch portrait photo and biography */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         {/* Left Column: Portrait with Architectural Rounded Arch Frame */}
         <div className="lg:col-span-5 flex justify-center">
@@ -85,7 +85,7 @@ export function AboutMeSection() {
           </div>
         </div>
 
-        {/* Right Column: Narrative Editorial Biography & Action CTA */}
+        {/* Right column: biography */}
         <div className="lg:col-span-7 space-y-6">
           <div className="space-y-4 text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)] font-normal">
             <p className="text-justify sm:text-left">
@@ -95,21 +95,6 @@ export function AboutMeSection() {
               {t.about.paragraph2}
             </p>
           </div>
-
-          {/* Download CV Button CTA (disabled when cvUrl is unset) */}
-          {aboutMeData.cvUrl && (
-            <div className="pt-2">
-              <a
-                href={aboutMeData.cvUrl}
-                download="CV-DEFRIAN_AIDI.pdf"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 min-h-[44px] rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-medium text-sm transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:ring-offset-2 shadow-sm"
-                aria-label={t.about.downloadCvAria}
-              >
-                <Download className="w-4 h-4" />
-                <span>{t.about.downloadCv}</span>
-              </a>
-            </div>
-          )}
         </div>
       </div>
 

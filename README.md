@@ -9,7 +9,7 @@ Personal software engineering portfolio built with Next.js App Router and static
 - Light/Dark/System theme toggle via `next-themes` and CSS custom properties
 - Searchable and paginated technology starter packs grid (`SkillsMatrix`)
 - Filterable real-world project showcase (`ProjectsSection` / `ProjectsFilter`) with dedicated static case-study routes (`/projects/[slug]`)
-- One-click email clipboard copy with fallback (`EmailCopyButton`) (downloadable CV currently disabled to keep phone details private)
+- One-click email clipboard copy with fallback (`EmailCopyButton`)
 
 ## Tech Stack
 
@@ -50,7 +50,7 @@ npm ci
 ### Configuration & Database
 
 - No `.env` file or database setup is required. All portfolio content is stored as typed TypeScript modules in `src/data/`.
-- Static assets live under `public/` (`public/images/AboutMeImage.jpg`). Downloadable CV is disabled by default (`cvUrl: undefined` in `src/data/about.ts`).
+- Static assets live under `public/` (`public/images/AboutMeImage.jpg`).
 - GitHub Pages deployment is configured in `.github/workflows/deploy.yml` (exports `./out`). Cloudflare static asset config is defined in `wrangler.json`.
 
 ### Running Locally

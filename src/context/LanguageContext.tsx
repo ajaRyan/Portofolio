@@ -38,8 +38,6 @@ export interface Translations {
     subtitle: string;
     paragraph1: string;
     paragraph2: string;
-    downloadCv: string;
-    downloadCvAria: string;
     proficienciesHeading: string;
     proficienciesSubheading: string;
     scrollLeftAria: string;
@@ -140,8 +138,6 @@ const translations: Record<Language, Translations> = {
         "I am a software developer based in Batam, Indonesia, focused on building multi-platform applications across mobile, desktop, and web environments. My primary stack centers on Kotlin and Jetpack Compose for native and cross-platform mobile solutions, paired with C# and the .NET ecosystem for desktop tools and backend APIs. Whether building declarative interfaces or structuring modular business logic, I emphasize clean architecture, predictable data flow, and minimal external bloat.",
       paragraph2:
         "My technical discipline grew through intensive training for Indonesia's Vocational Skills Competition (LKS) in IT Software Solutions for Business, where speed, precision, and solid software architecture were critical. Through my work with Skynet Indonesia Madani and vocational projects, I have built customer subscription applications, technician field management tools, and real-time training monitoring software. I aim to turn practical requirements into reliable, maintainable code that serves real users.",
-      downloadCv: "Download CV",
-      downloadCvAria: "Download Curriculum Vitae (PDF)",
       proficienciesHeading: "Core Technical Proficiencies",
       proficienciesSubheading: "All engineering competencies ranked by current depth & production mastery",
       scrollLeftAria: "Scroll left through proficiencies",
@@ -332,8 +328,6 @@ const translations: Record<Language, Translations> = {
         "Saya adalah software developer berbasis di Batam, Indonesia, yang berfokus membangun aplikasi multi-platform di lingkungan mobile, desktop, dan web. Keahlian utama saya berpusat pada Kotlin dan Jetpack Compose untuk solusi mobile native maupun cross-platform, dipadukan dengan C# dan ekosistem .NET untuk software desktop dan backend API. Dalam merancang antarmuka deklaratif maupun menstrukturkan logika bisnis modular, saya mengutamakan clean architecture, aliran data yang terprediksi, dan efisiensi kode tanpa dependensi berlebih.",
       paragraph2:
         "Disiplin teknis saya terasah lewat pelatihan intensif Lomba Kompetensi Siswa (LKS) tingkat Nasional bidang IT Software Solutions for Business, di mana kecepatan, presisi, dan arsitektur software yang kokoh menjadi kunci utama. Melalui pengalaman di Skynet Indonesia Madani dan proyek vokasi, saya telah membangun aplikasi langganan pelanggan, sistem manajemen teknisi lapangan, dan software pemantauan pelatihan real-time. Saya berkomitmen mengubah kebutuhan praktis menjadi kode yang andal, mudah dirawat, dan berdampak nyata bagi pengguna.",
-      downloadCv: "Unduh CV",
-      downloadCvAria: "Unduh Curriculum Vitae (PDF)",
       proficienciesHeading: "Keahlian Teknis Utama",
       proficienciesSubheading: "Seluruh kompetensi rekayasa perangkat lunak berdasarkan kedalaman pemahaman & penerapan produksi",
       scrollLeftAria: "Geser ke kiri pada daftar keahlian",
