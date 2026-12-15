@@ -33,23 +33,12 @@ export function ProjectCard({ project, index = 0 }: ProjectCardProps) {
       >
         {project.coverImage && (
           <>
-            {/* Blurred ambient fill layer so any aspect ratio fills edge-to-edge */}
-            <Image
-              src={project.coverImage}
-              alt=""
-              aria-hidden="true"
-              fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover object-center scale-125 blur-2xl brightness-90 saturate-125 motion-reduce:scale-110"
-              priority={index < 2}
-            />
-            {/* Foreground mockup softly feathered into the blurred ambient fill */}
             <Image
               src={project.coverImage}
               alt={`${project.title} interface mockup`}
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-contain object-center [mask-image:radial-gradient(ellipse_94%_94%_at_50%_50%,black_74%,transparent_100%)] transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:transform-none"
+              className="object-cover object-center scale-[1.14] blur-[2px] transition-[transform,filter] duration-500 ease-out group-hover:scale-[1.18] group-hover:blur-[1px] motion-reduce:transition-none motion-reduce:transform-none"
               priority={index < 2}
             />
             <div
