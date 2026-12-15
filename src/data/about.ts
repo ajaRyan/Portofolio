@@ -1,4 +1,10 @@
-import { getAllSkillsSorted, getTopSkills, SkillItem } from "./skills";
+import {
+  getAllSkillsSorted,
+  getCurrentlyLearningSkills,
+  getTopSkills,
+  LearningSkillItem,
+  SkillItem,
+} from "./skills";
 
 export interface AboutMeData {
   title: string;
@@ -36,6 +42,10 @@ export class AboutMeProfile {
    */
   getAllSkillsSorted(): SkillItem[] {
     return getAllSkillsSorted();
+  }
+
+  getCurrentlyLearningSkills(): LearningSkillItem[] {
+    return getCurrentlyLearningSkills();
   }
 
   /**

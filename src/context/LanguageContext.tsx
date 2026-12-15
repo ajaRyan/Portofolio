@@ -40,6 +40,9 @@ export interface Translations {
     paragraph2: string;
     proficienciesHeading: string;
     proficienciesSubheading: string;
+    learningHeading: string;
+    learningSubheading: string;
+    learningStatusLabel: string;
     scrollLeftAria: string;
     scrollRightAria: string;
   };
@@ -140,6 +143,9 @@ const translations: Record<Language, Translations> = {
         "My technical discipline grew through intensive training for Indonesia's Vocational Skills Competition (LKS) in IT Software Solutions for Business, where speed, precision, and solid software architecture were critical. Through my work with Skynet Indonesia Madani and vocational projects, I have built customer subscription applications, technician field management tools, and real-time training monitoring software. I aim to turn practical requirements into reliable, maintainable code that serves real users.",
       proficienciesHeading: "Core Technical Proficiencies",
       proficienciesSubheading: "All engineering competencies ranked by current depth & production mastery",
+      learningHeading: "Currently Learning",
+      learningSubheading: "Technologies I am actively studying and practicing beyond my core stack",
+      learningStatusLabel: "Learning",
       scrollLeftAria: "Scroll left through proficiencies",
       scrollRightAria: "Scroll right through proficiencies",
     },
@@ -330,6 +336,9 @@ const translations: Record<Language, Translations> = {
         "Disiplin teknis saya terasah lewat pelatihan intensif Lomba Kompetensi Siswa (LKS) tingkat Nasional bidang IT Software Solutions for Business, di mana kecepatan, presisi, dan arsitektur software yang kokoh menjadi kunci utama. Melalui pengalaman di Skynet Indonesia Madani dan proyek vokasi, saya telah membangun aplikasi langganan pelanggan, sistem manajemen teknisi lapangan, dan software pemantauan pelatihan real-time. Saya berkomitmen mengubah kebutuhan praktis menjadi kode yang andal, mudah dirawat, dan berdampak nyata bagi pengguna.",
       proficienciesHeading: "Keahlian Teknis Utama",
       proficienciesSubheading: "Seluruh kompetensi rekayasa perangkat lunak berdasarkan kedalaman pemahaman & penerapan produksi",
+      learningHeading: "Sedang Dipelajari",
+      learningSubheading: "Teknologi yang sedang saya pelajari dan latih di luar stack utama saya",
+      learningStatusLabel: "Belajar",
       scrollLeftAria: "Geser ke kiri pada daftar keahlian",
       scrollRightAria: "Geser ke kanan pada daftar keahlian",
     },

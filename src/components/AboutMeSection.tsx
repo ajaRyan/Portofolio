@@ -12,10 +12,10 @@ export function AboutMeSection() {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
-  // All atomic skills from the single source of truth, pre-sorted descending by proficiency
   const allSkillsSorted = aboutMeData.getAllSkillsSorted();
+  const currentlyLearning = aboutMeData.getCurrentlyLearningSkills();
 
   const checkScroll = () => {
     const el = scrollContainerRef.current;
@@ -162,6 +162,45 @@ export function AboutMeSection() {
                 proficiency={skill.proficiency}
                 iconPath={skill.icon}
               />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Currently Learning section */}
+      <div className="pt-8 border-t border-[var(--border-subtle)] space-y-6">
+        <div className="space-y-0.5">
+          <h3 className="text-sm font-semibold tracking-wide uppercase font-mono text-[var(--accent-hover)] dark:text-[var(--accent)]">
+            {t.about.learningHeading}
+          </h3>
+          <p className="text-xs text-[var(--text-secondary)]">
+            {t.about.learningSubheading}
+          </p>
+        </div>
+
+        <div
+          role="list"
+          aria-label={t.about.learningHeading}
+          className="grid grid-cols-1 sm:grid-cols-3 gap-5"
+        >
+          {currentlyLearning.map((item) => (
+            <div
+              key={item.id}
+              role="listitem"
+              className="flex flex-col items-center text-center gap-3 p-5 rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-base)]/60 hover:border-[var(--accent)] transition-colors"
+            >
+              <CircularProgress
+                id={item.id}
+                name={item.name}
+                iconPath={item.icon}
+                size={96}
+                strokeWidth={6}
+                variant="learning"
+                statusLabel={t.about.learningStatusLabel}
+              />
+              <p className="text-xs text-[var(--text-secondary)] leading-relaxed max-w-[26ch]">
+                {language === "id" ? item.focusId : item.focusEn}
+              </p>
             </div>
           ))}
         </div>

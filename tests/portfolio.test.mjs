@@ -71,6 +71,8 @@ test("static export contains home, 404, and all project case study pages", async
     const homeHtml = await homeRes.text();
     assert.match(homeHtml, /id="projects"/);
     assert.match(homeHtml, /NuSify \/ Lapak Digital Mobile/);
+    assert.match(homeHtml, /Currently Learning/);
+    assert.doesNotMatch(homeHtml, /Download CV|CV-DEFRIAN_AIDI\.pdf/i);
 
     for (const slug of expectedSlugs) {
       const res = await fetch(`http://127.0.0.1:${port}/projects/${slug}`);
