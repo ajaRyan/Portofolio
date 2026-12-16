@@ -1,64 +1,44 @@
 "use client";
 
 import { profile } from "@/data/profile";
-import { ArrowUpRight } from "lucide-react";
-import { useLanguage } from "@/context/LanguageContext";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
-  const { t } = useLanguage();
 
   return (
-    <footer className="w-full border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] py-12 transition-colors">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          {/* Brand & Status */}
-          <div className="space-y-2">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="font-mono text-xs text-[var(--text-secondary)]">
-                {t.footer.edgeBadge}
-              </span>
-            </div>
-            <p className="text-sm text-[var(--text-muted)] font-mono">
-              © {currentYear} {profile.name}. {t.footer.craftedWith}
-            </p>
-          </div>
+    <footer className="w-full py-10 sm:py-12">
+      <div className="max-w-[1216px] mx-auto px-5 sm:px-8 lg:px-10">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-sm tracking-[-0.01em] text-[var(--text-primary)]">
+          <p className="text-[var(--text-secondary)]">
+            {currentYear} © {profile.name}
+          </p>
 
-          {/* Social Links */}
-          <div className="flex flex-wrap items-center gap-4 text-sm font-mono">
+          <div className="flex flex-wrap items-center gap-8 sm:gap-10">
             <a
               href={profile.socials.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors p-1"
+              className="py-2 min-h-[44px] inline-flex items-center text-[var(--text-primary)] hover:opacity-60 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] rounded"
             >
-              <span>GitHub</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              GitHub
             </a>
-            <span className="text-[var(--border-strong)]">/</span>
             <a
               href={profile.socials.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors p-1"
+              className="py-2 min-h-[44px] inline-flex items-center text-[var(--text-primary)] hover:opacity-60 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] rounded"
             >
-              <span>LinkedIn</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              LinkedIn
             </a>
-            {profile.socials.twitter && (
-              <>
-                <span className="text-[var(--border-strong)]">/</span>
-                <a
-                  href={profile.socials.twitter}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors p-1"
-                >
-                  <span>X / Twitter</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
-              </>
+            {profile.socials.instagram && (
+              <a
+                href={profile.socials.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-2 min-h-[44px] inline-flex items-center text-[var(--text-primary)] hover:opacity-60 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] rounded"
+              >
+                Instagram
+              </a>
             )}
           </div>
         </div>

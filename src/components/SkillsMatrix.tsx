@@ -3,7 +3,8 @@
 import React, { useState, useId } from "react";
 import { starterPacks } from "@/data/skills";
 import { TechLogo } from "./TechLogo";
-import { Search, ChevronLeft, ChevronRight, Layers, X } from "lucide-react";
+import { Reveal } from "./Reveal";
+import { Search, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 export function SkillsMatrix() {
@@ -13,18 +14,20 @@ export function SkillsMatrix() {
   const searchInputId = useId();
   const { t } = useLanguage();
 
-  // Filter packs based on query matching title, tagline, description, or contained tech names
   const filteredPacks = starterPacks.filter((pack) => {
     const q = searchQuery.toLowerCase().trim();
     if (!q) return true;
     const inTitle = pack.title.toLowerCase().includes(q);
     const inTagline = pack.tagline.toLowerCase().includes(q);
     const inDesc = pack.description.toLowerCase().includes(q);
-    const inTech = pack.technologies.some((t) => t.name.toLowerCase().includes(q) || t.role.toLowerCase().includes(q));
+    const inTech = pack.technologies.some(
+      (tech) =>
+        tech.name.toLowerCase().includes(q) ||
+        tech.role.toLowerCase().includes(q)
+    );
     return inTitle || inTagline || inDesc || inTech;
   });
 
-  // When row is 3 and column is 2, pageSize is 6 (3 rows x 2 cols)
   const PAGE_SIZE = 6;
   const totalPages = Math.ceil(filteredPacks.length / PAGE_SIZE);
   const safeCurrentPage = totalPages > 0 ? Math.min(currentPage, totalPages - 1) : 0;
@@ -48,196 +51,194 @@ export function SkillsMatrix() {
   };
 
   return (
-    <section aria-label="Development Starter Packs & Technology Matrix" className="space-y-8">
-      {/* Header and description */}
-      <div className="space-y-3 max-w-2xl">
-        <div className="flex items-center gap-2 font-mono text-xs text-[var(--accent)] font-semibold">
-          <Layers className="w-4 h-4" />
-          <span>{t.skills.badge}</span>
+    <section
+      id="skills"
+      aria-label="Development Starter Packs and Technology Matrix"
+      className="scroll-mt-24 max-w-[1216px] mx-auto px-5 sm:px-8 lg:px-10 py-16 sm:py-24 space-y-12"
+    >
+      {/* Header + Search Split */}
+      <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <div className="space-y-3 max-w-[520px]">
+          <h2 className="text-4xl sm:text-[48px] font-medium leading-[1.15] tracking-[-0.02em] text-[var(--text-primary)]">
+            {t.skills.heading}
+          </h2>
+          <p className="text-base sm:text-[20px] leading-[1.45] tracking-[-0.01em] text-[var(--text-secondary)]">
+            {t.skills.description}
+          </p>
         </div>
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
-          {t.skills.heading}
-        </h2>
-        <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-          {t.skills.description}
-        </p>
-      </div>
 
-      {/* Search Input Bar (matching reference mockup with high contrast and accessible controls) */}
-      <div className="space-y-2">
-        <label htmlFor={searchInputId} className="block text-xs font-mono font-medium text-[var(--text-secondary)]">
-          {t.skills.searchLabel}
-        </label>
-        <div className="relative max-w-xl">
-          <input
-            id={searchInputId}
-            type="text"
-            value={searchQuery}
-            onChange={(e) => {
-              setSearchQuery(e.target.value);
-              setCurrentPage(0);
-            }}
-            placeholder={t.skills.searchPlaceholder}
-            className="w-full pl-11 pr-10 py-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:border-transparent transition-all shadow-sm"
-          />
-          <Search className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-[var(--text-muted)] pointer-events-none" />
-          {searchQuery && (
-            <button
-              type="button"
-              onClick={() => {
-                setSearchQuery("");
+        {/* Minimal Pill Search */}
+        <div className="w-full lg:max-w-[380px] space-y-2">
+          <label
+            htmlFor={searchInputId}
+            className="sr-only"
+          >
+            {t.skills.searchLabel}
+          </label>
+          <div className="relative">
+            <input
+              id={searchInputId}
+              type="text"
+              value={searchQuery}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
                 setCurrentPage(0);
               }}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
-              aria-label={t.skills.clearSearchAria}
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-          )}
+              placeholder={t.skills.searchPlaceholder}
+              className="w-full pl-12 pr-11 py-3.5 min-h-[52px] rounded-full bg-[var(--bg-surface)] text-sm sm:text-base text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] transition-colors"
+            />
+            <Search className="w-4 h-4 absolute left-4.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] pointer-events-none" />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery("");
+                  setCurrentPage(0);
+                }}
+                className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] cursor-pointer"
+                aria-label={t.skills.clearSearchAria}
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
         </div>
-      </div>
+      </Reveal>
 
       {/* Empty State */}
       {filteredPacks.length === 0 && (
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-10 text-center space-y-3">
-          <p className="text-sm font-medium text-[var(--text-primary)]">
+        <div className="rounded-[28px] bg-[var(--bg-surface)] p-10 sm:p-12 text-center space-y-4">
+          <p className="text-lg font-medium text-[var(--text-primary)]">
             {t.skills.noResultsTitle} &ldquo;{searchQuery}&rdquo;.
           </p>
-          <p className="text-xs text-[var(--text-secondary)]">
+          <p className="text-sm sm:text-base text-[var(--text-secondary)]">
             {t.skills.noResultsHint}
           </p>
           <button
             type="button"
             onClick={() => setSearchQuery("")}
-            className="inline-flex items-center px-4 py-2 text-xs font-mono font-medium rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] transition-colors"
+            className="inline-flex items-center px-6 py-3 min-h-[44px] text-sm font-medium rounded-full bg-[var(--bg-inverted)] text-[var(--text-inverted)] hover:opacity-85 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] cursor-pointer"
           >
             {t.skills.resetFilter}
           </button>
         </div>
       )}
 
-      {/* Grid: 2 columns on tablet/desktop, 1 column on mobile screens */}
+      {/* 2-Column Flat Surface Packs */}
       {filteredPacks.length > 0 && (
-        <div className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {currentPacks.map((pack) => {
+        <div className="space-y-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+            {currentPacks.map((pack, idx) => {
               const activeTechId = activeTechByPack[pack.id];
-              const activeTech = pack.technologies.find((t) => t.id === activeTechId);
+              const activeTech = pack.technologies.find((tech) => tech.id === activeTechId);
 
               return (
-                <article
-                  key={pack.id}
-                  className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-7 flex flex-col justify-between space-y-5 hover:border-[var(--border-strong)] transition-all shadow-sm"
-                >
-                  {/* Top content: Title and descriptive context */}
+                <Reveal key={pack.id} delay={(idx % 2) * 0.08}>
+                  <article className="h-full rounded-[28px] bg-[var(--bg-surface)] p-7 sm:p-8 flex flex-col justify-between gap-6">
                   <div className="space-y-2.5">
                     <div className="space-y-1">
-                      <h3 className="text-lg sm:text-xl font-bold tracking-tight text-[var(--text-primary)]">
+                      <h3 className="text-xl sm:text-2xl font-medium tracking-[-0.015em] text-[var(--text-primary)]">
                         {pack.title}
                       </h3>
-                      <p className="text-xs font-mono text-[var(--accent)] font-medium">
+                      <p className="text-sm text-[var(--text-muted)]">
                         {pack.tagline}
                       </p>
                     </div>
-                    <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                    <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-[1.5]">
                       {pack.description}
                     </p>
                   </div>
 
-                  {/* Reserved detail space: shows active technology name & architectural role */}
+                  {/* Interactive Detail Panel */}
                   <div
                     aria-live="polite"
-                    className={`min-h-[72px] rounded-xl border transition-all p-3.5 flex flex-col justify-center ${
+                    className={`min-h-[76px] rounded-2xl p-4 flex flex-col justify-center transition-colors ${
                       activeTech
-                        ? "bg-[var(--bg-subtle)] border-[var(--border-strong)] text-[var(--text-primary)]"
-                        : "bg-transparent border-dashed border-[var(--border-subtle)] text-[var(--text-muted)]"
+                        ? "bg-[var(--bg-subtle)] text-[var(--text-primary)]"
+                        : "bg-[var(--bg-base)]/60 text-[var(--text-muted)]"
                     }`}
                   >
                     {activeTech ? (
-                      <div className="space-y-1">
+                      <div className="space-y-1.5">
                         <div className="flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-2">
-                            <span className="font-semibold text-xs sm:text-sm text-[var(--text-primary)]">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-medium text-sm text-[var(--text-primary)]">
                               {activeTech.name}
                             </span>
-                            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--accent)]">
+                            <span className="text-xs px-2.5 py-0.5 rounded-full bg-[var(--bg-surface)] text-[var(--text-secondary)]">
                               {activeTech.role}
                             </span>
                           </div>
                           <button
                             type="button"
                             onClick={() => handleClearTech(pack.id)}
-                            className="text-[10px] font-mono text-[var(--text-muted)] hover:text-[var(--text-primary)] focus:outline-none focus:underline"
+                            className="text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] focus:outline-none focus-visible:underline cursor-pointer"
                             aria-label={`Close ${activeTech.name} details`}
                           >
                             {t.skills.hideDetail}
                           </button>
                         </div>
-                        <p className="text-xs text-[var(--text-secondary)] leading-normal">
+                        <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
                           {activeTech.detail}
                         </p>
                       </div>
                     ) : (
-                      <p className="text-xs text-center font-mono">
+                      <p className="text-xs sm:text-sm text-center">
                         {t.skills.inspectHint}
                       </p>
                     )}
                   </div>
 
-                  {/* Bottom action row: Interactive SVG Tech Logo icons with Popover Badges */}
-                  <div className="pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2">
-                    <div className="flex items-center flex-wrap gap-2.5" role="group" aria-label={`Technologies in ${pack.title}`}>
+                  {/* Interactive Tech Icons */}
+                  <div className="pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between gap-3">
+                    <div
+                      className="flex items-center flex-wrap gap-2"
+                      role="group"
+                      aria-label={`Technologies in ${pack.title}`}
+                    >
                       {pack.technologies.map((tech) => {
                         const isSelected = activeTechId === tech.id;
                         return (
-                          <div key={tech.id} className="relative group">
-                            <button
-                              type="button"
-                              onClick={() => handleToggleTech(pack.id, tech.id)}
-                              aria-pressed={isSelected}
-                              aria-label={`Inspect ${tech.name} (${tech.role})`}
-                              className={`w-10 h-10 rounded-xl p-2 flex items-center justify-center border transition-all focus:outline-none focus:ring-2 focus:ring-[var(--accent)] ${
-                                isSelected
-                                  ? "border-[var(--accent)] bg-[var(--bg-subtle)] scale-105 shadow-md"
-                                  : "border-[var(--border-subtle)] bg-[var(--bg-base)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]"
-                              }`}
-                            >
-                              <TechLogo id={tech.id} name={tech.name} iconPath={tech.icon} className="w-5 h-5" />
-                            </button>
-
-                            {/* Interactive popover badge anchored to the icon */}
-                            <div
-                              role="tooltip"
-                              className={`absolute bottom-full left-1/2 -translate-x-1/2 mb-2 pointer-events-none transition-all duration-150 z-30 ${
-                                isSelected
-                                  ? "opacity-100 translate-y-0"
-                                  : "opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0"
-                              }`}
-                            >
-                              <div className="px-2.5 py-1 rounded-md bg-[var(--text-primary)] text-[var(--bg-base)] text-[10px] font-mono font-medium whitespace-nowrap shadow-lg flex items-center gap-1.5">
-                                <span>{tech.name}</span>
-                                <span className="opacity-75">({tech.role})</span>
-                              </div>
-                            </div>
-                          </div>
+                          <button
+                            key={tech.id}
+                            type="button"
+                            onClick={() => handleToggleTech(pack.id, tech.id)}
+                            aria-pressed={isSelected}
+                            aria-label={`Inspect ${tech.name} (${tech.role})`}
+                            title={`${tech.name} (${tech.role})`}
+                            className={`w-11 h-11 rounded-full p-2.5 flex items-center justify-center transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] cursor-pointer bg-white dark:bg-[#F4F4F4] ${
+                              isSelected
+                                ? "ring-2 ring-[var(--text-primary)] ring-offset-2 ring-offset-[var(--bg-surface)] scale-105"
+                                : "hover:scale-105 opacity-90 hover:opacity-100"
+                            }`}
+                          >
+                            <TechLogo
+                              id={tech.id}
+                              name={tech.name}
+                              iconPath={tech.icon}
+                              className="w-5 h-5"
+                            />
+                          </button>
                         );
                       })}
                     </div>
 
-                    <div className="text-[11px] font-mono text-[var(--text-muted)] shrink-0">
+                    <div className="text-xs text-[var(--text-muted)] shrink-0">
                       {pack.technologies.length} {t.skills.modulesCount}
                     </div>
                   </div>
-                </article>
+                  </article>
+                </Reveal>
               );
             })}
           </div>
 
-          {/* Swipe / Pagination navigation when items exceed 6 (3 rows x 2 cols) */}
           {totalPages > 1 && (
-            <div className="flex items-center justify-between pt-4 border-t border-[var(--border-subtle)]">
-              <div className="text-xs font-mono text-[var(--text-secondary)]">
-                {t.skills.showingPacks} {safeCurrentPage * PAGE_SIZE + 1} &ndash; {Math.min((safeCurrentPage + 1) * PAGE_SIZE, filteredPacks.length)} of {filteredPacks.length}
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-4">
+              <div className="text-sm text-[var(--text-secondary)]">
+                {t.skills.showingPacks} {safeCurrentPage * PAGE_SIZE + 1} -{" "}
+                {Math.min((safeCurrentPage + 1) * PAGE_SIZE, filteredPacks.length)} of{" "}
+                {filteredPacks.length}
               </div>
 
               <div className="flex items-center gap-2">
@@ -246,9 +247,9 @@ export function SkillsMatrix() {
                   onClick={() => setCurrentPage((prev) => Math.max(0, prev - 1))}
                   disabled={safeCurrentPage === 0}
                   aria-label="Previous starter packs page"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-xs font-mono text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full bg-[var(--bg-surface)] text-sm text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] disabled:opacity-35 disabled:cursor-not-allowed transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] cursor-pointer"
                 >
-                  <ChevronLeft className="w-3.5 h-3.5" />
+                  <ChevronLeft className="w-4 h-4" />
                   <span>{t.skills.prev}</span>
                 </button>
 
@@ -259,10 +260,10 @@ export function SkillsMatrix() {
                       type="button"
                       onClick={() => setCurrentPage(idx)}
                       aria-label={`Go to page ${idx + 1}`}
-                      className={`w-7 h-7 rounded-md font-mono text-xs flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--accent)] ${
+                      className={`w-10 h-10 rounded-full text-sm flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] cursor-pointer ${
                         safeCurrentPage === idx
-                          ? "bg-[var(--accent)] text-white font-bold"
-                          : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]"
+                          ? "bg-[var(--bg-inverted)] text-[var(--text-inverted)] font-medium"
+                          : "text-[var(--text-secondary)] hover:bg-[var(--bg-surface)]"
                       }`}
                     >
                       {idx + 1}
@@ -275,10 +276,10 @@ export function SkillsMatrix() {
                   onClick={() => setCurrentPage((prev) => Math.min(totalPages - 1, prev + 1))}
                   disabled={safeCurrentPage >= totalPages - 1}
                   aria-label="Next starter packs page"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-xs font-mono text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full bg-[var(--bg-surface)] text-sm text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] disabled:opacity-35 disabled:cursor-not-allowed transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] cursor-pointer"
                 >
                   <span>{t.skills.next}</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
+                  <ChevronRight className="w-4 h-4" />
                 </button>
               </div>
             </div>

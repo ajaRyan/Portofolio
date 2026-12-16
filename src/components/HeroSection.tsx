@@ -1,77 +1,53 @@
 "use client";
 
+import Link from "next/link";
+import { ArrowDown } from "lucide-react";
 import { profile } from "@/data/profile";
 import { EmailCopyButton } from "./EmailCopyButton";
-import { ArrowDown, MapPin, Terminal } from "lucide-react";
-import Link from "next/link";
+import { Reveal } from "./Reveal";
 import { useLanguage } from "@/context/LanguageContext";
 
 export function HeroSection() {
   const { t } = useLanguage();
 
-  const focusItems = [
-    { tag: t.hero.focusTag01, text: t.hero.focus01 },
-    { tag: t.hero.focusTag02, text: t.hero.focus02 },
-    { tag: t.hero.focusTag03, text: t.hero.focus03 },
-  ];
-
   return (
-    <section className="py-16 sm:py-24 border-b border-[var(--border-subtle)]">
-      <div className="space-y-8">
-        {/* Availability & Location Badges */}
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>{t.hero.availability}</span>
-          </div>
-
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)]">
-            <MapPin className="w-3.5 h-3.5 text-[var(--text-muted)]" />
-            <span>{t.hero.location}</span>
-          </div>
-        </div>
-
-        {/* Headline & Editorial Copy */}
-        <div className="space-y-4 max-w-3xl">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[var(--text-primary)] leading-[1.15]">
-            {t.hero.headline}
+    <section
+      aria-label="Introduction"
+      className="max-w-[1216px] mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-16 pb-20 sm:pb-28"
+    >
+      {/* Display Headline + Scroll Down Pill (Joey Hero composition) */}
+      <div className="relative flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+        <Reveal immediate y={32}>
+          <h1 className="text-[clamp(3.5rem,11.5vw,9.25rem)] font-medium leading-[0.92] tracking-[-0.035em] text-[var(--text-primary)]">
+            <span className="block">{t.hero.displayLine1}</span>
+            <span className="block">{t.hero.displayLine2}</span>
           </h1>
-          <p className="text-lg sm:text-xl text-[var(--text-secondary)] leading-relaxed font-normal">
-            {t.hero.greetingIntro} <span className="text-[var(--text-primary)] font-semibold">{profile.name}</span>. {t.hero.greetingRole}
-          </p>
-        </div>
+        </Reveal>
 
-        {/* Bio summary bullets */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-          {focusItems.map((item, idx) => (
-            <div
-              key={idx}
-              className="p-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-sm text-[var(--text-secondary)] leading-normal space-y-1 hover:border-[var(--border-strong)] transition-colors"
-            >
-              <div className="flex items-center gap-2 font-mono text-xs text-[var(--accent)] font-medium">
-                <Terminal className="w-3.5 h-3.5" />
-                <span>{item.tag}</span>
-              </div>
-              <p className="text-xs sm:text-sm text-[var(--text-secondary)] pt-1">
-                {item.text}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        {/* Call to Actions */}
-        <div className="flex flex-wrap items-center gap-4 pt-4">
+        <Reveal immediate delay={0.1} y={24} className="self-start lg:self-end shrink-0">
           <Link
-            href="/#about"
-            className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg bg-[var(--text-primary)] text-[var(--bg-base)] text-sm font-medium hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+            href="/#projects"
+            className="inline-flex items-center gap-2.5 px-7 py-5 min-h-[56px] rounded-full bg-[var(--bg-surface)] text-[var(--text-primary)] text-sm sm:text-[17px] font-medium tracking-[-0.01em] hover:bg-[var(--bg-subtle)] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
           >
-            <span>{t.hero.learnMore}</span>
-            <ArrowDown className="w-4 h-4" />
+            <span>{t.hero.scrollDown}</span>
+            <ArrowDown className="w-4 h-4 shrink-0" />
           </Link>
-
-          <EmailCopyButton variant="secondary" />
-        </div>
+        </Reveal>
       </div>
+
+      {/* Editorial 2-Column Intro Strip */}
+      <Reveal immediate delay={0.18} y={24} className="mt-16 sm:mt-24 flex flex-col md:flex-row md:items-start justify-between gap-10">
+        <div className="space-y-1.5">
+          <p className="text-xl sm:text-[24px] font-medium leading-[1.3] tracking-[-0.015em] text-[var(--text-primary)]">
+            {t.hero.letsTalk}
+          </p>
+          <EmailCopyButton variant="inline" />
+        </div>
+
+        <p className="max-w-[475px] text-lg sm:text-[20px] font-normal leading-[1.45] tracking-[-0.01em] text-[var(--text-primary)]">
+          {t.hero.greetingIntro} {profile.name}, {t.hero.greetingRole}
+        </p>
+      </Reveal>
     </section>
   );
 }

@@ -6,7 +6,7 @@ import { TechLogo } from "./TechLogo";
 interface CircularProgressProps {
   id?: string;
   name: string;
-  proficiency?: number; // Float value between 0.0 and 1.0 (e.g. 0.75)
+  proficiency?: number;
   iconPath?: string;
   size?: number;
   strokeWidth?: number;
@@ -19,8 +19,8 @@ export function CircularProgress({
   name,
   proficiency = 0,
   iconPath,
-  size = 110,
-  strokeWidth = 7,
+  size = 104,
+  strokeWidth = 5,
   variant = "proficiency",
   statusLabel,
 }: CircularProgressProps) {
@@ -32,7 +32,6 @@ export function CircularProgress({
 
   return (
     <div className="flex flex-col items-center text-center group">
-      {/* Circle Container with SVG Progress Indicator */}
       <div
         className="relative flex items-center justify-center"
         style={{ width: size, height: size }}
@@ -42,28 +41,25 @@ export function CircularProgress({
           viewBox={`0 0 ${size} ${size}`}
           aria-hidden="true"
         >
-          {/* Background circle track */}
           <circle
             cx={size / 2}
             cy={size / 2}
             r={radius}
             fill="transparent"
-            stroke="currentColor"
+            stroke="var(--border-subtle)"
             strokeWidth={strokeWidth}
-            className="text-[var(--border-strong)] opacity-40 dark:opacity-20"
           />
-          {/* Active progress arc or dashed learning ring */}
           {isLearning ? (
             <circle
               cx={size / 2}
               cy={size / 2}
               r={radius}
               fill="transparent"
-              stroke="var(--accent)"
-              strokeWidth={strokeWidth - 2}
-              strokeDasharray="6 8"
+              stroke="var(--text-primary)"
+              strokeWidth={strokeWidth - 1}
+              strokeDasharray="5 7"
               strokeLinecap="round"
-              className="opacity-85"
+              className="opacity-75"
             />
           ) : (
             <circle
@@ -71,39 +67,37 @@ export function CircularProgress({
               cy={size / 2}
               r={radius}
               fill="transparent"
-              stroke="var(--accent)"
+              stroke="var(--text-primary)"
               strokeWidth={strokeWidth}
               strokeDasharray={circumference}
               strokeDashoffset={offset}
               strokeLinecap="round"
-              className="transition-all duration-700 ease-out"
+              className="transition-all duration-500 ease-out"
             />
           )}
         </svg>
 
-        {/* Center inner dark badge circle with icon or abbreviation */}
-        <div className="absolute inset-2.5 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex items-center justify-center p-2.5 sm:p-3 shadow-inner group-hover:border-[var(--accent)] transition-colors overflow-hidden">
+        <div className="absolute inset-2.5 rounded-full bg-white dark:bg-[#F4F4F4] flex items-center justify-center p-2.5 overflow-hidden">
           <TechLogo
             id={id || name.toLowerCase().replace(/[^a-z0-9]/g, "-")}
             name={name}
             iconPath={iconPath}
-            className="w-7 h-7 max-w-full max-h-full text-[var(--text-primary)]"
+            className="w-7 h-7 max-w-full max-h-full text-black"
           />
         </div>
       </div>
 
-      {/* Status / Percentage and Skill Name Label */}
-      <div className="mt-3.5 space-y-0.5">
+      <div className="mt-3 space-y-0.5">
         {isLearning ? (
-          <div className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent-hover)] dark:text-[var(--accent)]">
+          <div className="text-xs font-medium text-[var(--text-muted)]">
             {statusLabel || "Learning"}
           </div>
         ) : (
-          <div className="font-mono text-lg font-bold text-[var(--accent)] tracking-tight">
+          <div className="text-base font-medium text-[var(--text-primary)] tracking-[-0.01em]">
             {percentage}%
           </div>
         )}
-        <div className="text-xs sm:text-sm font-medium text-[var(--text-primary)] line-clamp-1">
+        <div className="text-xs sm:text-sm font-normal text-[var(--text-secondary)] line-clamp-1">
           {name}
         </div>
       </div>

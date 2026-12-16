@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Metadata } from "next";
 import { projects } from "@/data/projects";
-import { ArrowLeft, ArrowUpRight, CheckCircle2, Cpu, ShieldCheck, Terminal } from "lucide-react";
+import { Reveal } from "@/components/Reveal";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `${project.title} — Architecture Case Study`,
+    title: `${project.title} | Architecture Case Study`,
     description: project.tagline,
   };
 }
@@ -39,48 +40,45 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
   }
 
   return (
-    <article className="py-12 sm:py-20 space-y-12">
-      {/* Back button */}
+    <article className="max-w-[1216px] mx-auto px-5 sm:px-8 lg:px-10 py-12 sm:py-20 space-y-16">
+      {/* Back Navigation */}
       <div>
         <Link
           href="/#projects"
-          className="inline-flex items-center gap-2 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors min-h-[44px] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] rounded p-1"
+          className="inline-flex items-center gap-2 text-base font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] rounded"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to all projects</span>
         </Link>
       </div>
 
-      {/* Header Info */}
-      <div className="space-y-6 border-b border-[var(--border-subtle)] pb-10">
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="px-3 py-1 rounded-md text-xs font-mono font-medium bg-[var(--bg-subtle)] text-[var(--accent)] border border-[var(--border-subtle)]">
+      {/* Editorial Header */}
+      <Reveal immediate y={28}>
+        <header className="space-y-8 pb-12 border-b border-[var(--border-subtle)]">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm sm:text-base text-[var(--text-secondary)]">
+          <span className="text-[var(--text-primary)] font-medium">
             {project.category}
           </span>
-          <span className="font-mono text-xs text-[var(--text-muted)]">
-            {project.period}
-          </span>
-          <span className="font-mono text-xs text-[var(--text-muted)]">
-            Role: <strong className="text-[var(--text-primary)]">{project.role}</strong>
-          </span>
+          <span>{project.period}</span>
+          <span>Role: {project.role}</span>
         </div>
 
-        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[var(--text-primary)] leading-[1.1]">
+        <h1 className="text-[clamp(2.5rem,6vw,4.75rem)] font-medium leading-[1.05] tracking-[-0.03em] text-[var(--text-primary)] max-w-4xl">
           {project.title}
         </h1>
 
-        <p className="text-lg sm:text-xl text-[var(--text-secondary)] leading-relaxed max-w-3xl">
+        <p className="text-lg sm:text-[22px] text-[var(--text-secondary)] leading-[1.45] tracking-[-0.01em] max-w-3xl">
           {project.tagline}
         </p>
 
-        {/* Quick Links */}
+        {/* External Action Pills */}
         <div className="flex flex-wrap items-center gap-3 pt-2">
           {project.links.live && (
             <a
               href={project.links.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-lg bg-[var(--text-primary)] text-[var(--bg-base)] text-sm font-medium hover:opacity-90 transition-opacity"
+              className="inline-flex items-center gap-2 px-6 py-3.5 min-h-[48px] rounded-full bg-[var(--bg-inverted)] text-[var(--text-inverted)] text-sm sm:text-base font-medium hover:opacity-85 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
             >
               <span>Live Deployment</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -91,97 +89,107 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
               href={project.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-sm font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3.5 min-h-[48px] rounded-full bg-[var(--bg-surface)] text-[var(--text-primary)] text-sm sm:text-base font-medium hover:bg-[var(--bg-subtle)] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
             >
-              <span>GitHub Source</span>
+              <span>GitHub Repository</span>
               <ArrowUpRight className="w-4 h-4" />
             </a>
           )}
         </div>
-      </div>
+        </header>
+      </Reveal>
 
-      {/* Metrics Grid */}
+      {/* Metrics Strip */}
       {project.metrics && project.metrics.length > 0 && (
-        <section className="space-y-4">
-          <h2 className="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)]">
-            Quantifiable Impact & Verification
-          </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <Reveal>
+          <section aria-label="Project specifications" className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8">
             {project.metrics.map((m, i) => (
               <div
                 key={i}
-                className="p-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] space-y-1"
+                className="p-6 rounded-[24px] bg-[var(--bg-surface)] space-y-1.5"
               >
-                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-[var(--text-primary)]">
+                <div className="text-xl sm:text-2xl font-medium tracking-[-0.015em] text-[var(--text-primary)]">
                   {m.value}
                 </div>
-                <div className="text-xs font-mono text-[var(--text-muted)] uppercase tracking-wider">
+                <div className="text-sm text-[var(--text-secondary)]">
                   {m.label}
                 </div>
               </div>
             ))}
-          </div>
-        </section>
+          </section>
+        </Reveal>
       )}
 
-      {/* Narrative Section: Problem & Solution */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <section className="p-6 sm:p-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] space-y-3">
-          <h2 className="text-lg font-bold text-[var(--text-primary)] flex items-center gap-2">
-            <ShieldCheck className="w-5 h-5 text-[var(--accent)]" />
-            <span>The Core Challenge</span>
-          </h2>
-          <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-            {project.problem}
-          </p>
-        </section>
+      {/* Challenge & Architecture (2-Column Editorial Split) */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 pt-4">
+        <Reveal>
+          <section className="space-y-4">
+            <div className="flex items-center gap-3">
+              <span
+                className="w-1.5 h-1.5 rounded-full bg-[var(--text-primary)] shrink-0"
+                aria-hidden="true"
+              />
+              <h2 className="text-2xl sm:text-[30px] font-medium tracking-[-0.015em] text-[var(--text-primary)]">
+                The Core Challenge
+              </h2>
+            </div>
+            <p className="pl-[18px] text-base sm:text-[19px] text-[var(--text-secondary)] leading-[1.55]">
+              {project.problem}
+            </p>
+          </section>
+        </Reveal>
 
-        <section className="p-6 sm:p-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] space-y-3">
-          <h2 className="text-lg font-bold text-[var(--text-primary)] flex items-center gap-2">
-            <Cpu className="w-5 h-5 text-[var(--accent)]" />
-            <span>Architectural Solution</span>
-          </h2>
-          <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-            {project.solution}
-          </p>
-        </section>
+        <Reveal delay={0.08}>
+          <section className="space-y-4">
+            <div className="flex items-center gap-3">
+              <span
+                className="w-1.5 h-1.5 rounded-full bg-[var(--text-primary)] shrink-0"
+                aria-hidden="true"
+              />
+              <h2 className="text-2xl sm:text-[30px] font-medium tracking-[-0.015em] text-[var(--text-primary)]">
+                Architectural Solution
+              </h2>
+            </div>
+            <p className="pl-[18px] text-base sm:text-[19px] text-[var(--text-secondary)] leading-[1.55]">
+              {project.solution}
+            </p>
+          </section>
+        </Reveal>
       </div>
 
-      {/* Architecture Deep Dive */}
-      <section className="p-6 sm:p-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] space-y-6">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2 font-mono text-xs text-[var(--accent)] font-semibold">
-            <Terminal className="w-3.5 h-3.5" />
-            <span>System Mechanics</span>
-          </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
-            Key Architecture & Implementation Decisions
-          </h2>
-        </div>
+      {/* Key Architecture Decisions */}
+      <Reveal>
+        <section className="pt-12 border-t border-[var(--border-subtle)] space-y-8">
+        <h2 className="text-3xl sm:text-[40px] font-medium tracking-[-0.02em] text-[var(--text-primary)]">
+          Key Architecture Decisions
+        </h2>
 
-        <ul className="space-y-3">
+        <ul className="divide-y divide-[var(--border-subtle)] border-t border-b border-[var(--border-subtle)]">
           {project.architectureDetails.map((item, idx) => (
             <li
               key={idx}
-              className="flex items-start gap-3 p-3.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] text-sm text-[var(--text-secondary)]"
+              className="py-5 sm:py-6 flex items-baseline gap-6 text-base sm:text-[19px] text-[var(--text-secondary)] leading-[1.5]"
             >
-              <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-              <span className="leading-relaxed">{item}</span>
+              <span className="text-sm font-medium text-[var(--text-muted)] shrink-0">
+                {String(idx + 1).padStart(2, "0")}
+              </span>
+              <span>{item}</span>
             </li>
           ))}
         </ul>
-      </section>
+        </section>
+      </Reveal>
 
-      {/* Technologies Used */}
-      <section className="space-y-3">
-        <h2 className="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)]">
-          Technology & Tooling Stack
+      {/* Technology Stack */}
+      <section className="space-y-5">
+        <h2 className="text-2xl sm:text-[28px] font-medium tracking-[-0.015em] text-[var(--text-primary)]">
+          Technology Stack
         </h2>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2.5">
           {project.techStack.map((tech) => (
             <span
               key={tech}
-              className="px-3 py-1.5 rounded-lg text-xs font-mono bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-subtle)]"
+              className="px-4 py-2 rounded-full text-sm bg-[var(--bg-surface)] text-[var(--text-primary)]"
             >
               {tech}
             </span>
@@ -190,17 +198,17 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
       </section>
 
       {/* Bottom Navigation */}
-      <div className="pt-8 border-t border-[var(--border-subtle)] flex items-center justify-between">
+      <div className="pt-10 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-4">
         <Link
           href="/#projects"
-          className="inline-flex items-center gap-2 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors min-h-[44px]"
+          className="inline-flex items-center gap-2 text-base font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] rounded"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Projects</span>
         </Link>
         <Link
           href="/#contact"
-          className="inline-flex items-center gap-2 text-sm font-medium text-[var(--accent)] hover:underline min-h-[44px]"
+          className="inline-flex items-center gap-2 text-base font-medium text-[var(--text-primary)] hover:opacity-65 transition-opacity min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] rounded"
         >
           <span>Discuss this architecture</span>
           <ArrowUpRight className="w-4 h-4" />

@@ -2,31 +2,39 @@
 @source "../";
 
 :root {
-  --bg-base: #FAF9F6;
-  --bg-surface: #FFFFFF;
-  --bg-subtle: #F1F0EC;
-  --border-subtle: #E5E4DE;
-  --border-strong: #D1CFCE;
-  --text-primary: #18181B;
-  --text-secondary: #52525B;
-  --text-muted: #71717A;
-  --accent: #D97706;
-  --accent-hover: #B45309;
-  --accent-subtle: #FEF3C7;
+  --bg-base: #FFFFFF;
+  --bg-surface: #F9F9F9;
+  --bg-subtle: #F2F2F2;
+  --bg-elevated: #EDEDED;
+  --bg-inverted: #000000;
+  --text-inverted: #FFFFFF;
+  --border-subtle: #E6E6E6;
+  --border-strong: #C4C4C4;
+  --text-primary: #000000;
+  --text-secondary: #525252;
+  --text-muted: #737373;
+  --accent: #000000;
+  --accent-hover: #282828;
+  --accent-subtle: #F2F2F2;
+  --focus-ring: #000000;
 }
 
 .dark {
-  --bg-base: #090D14;
-  --bg-surface: #0F1523;
-  --bg-subtle: #161F33;
-  --border-subtle: #1F2B44;
-  --border-strong: #2E3E61;
-  --text-primary: #F8FAFC;
-  --text-secondary: #94A3B8;
-  --text-muted: #64748B;
-  --accent: #F59E0B;
-  --accent-hover: #FBBF24;
-  --accent-subtle: rgba(245, 158, 11, 0.12);
+  --bg-base: #000000;
+  --bg-surface: #141414;
+  --bg-subtle: #1F1E1E;
+  --bg-elevated: #282828;
+  --bg-inverted: #FFFFFF;
+  --text-inverted: #000000;
+  --border-subtle: #242424;
+  --border-strong: #424242;
+  --text-primary: #FFFFFF;
+  --text-secondary: #C4C4C4;
+  --text-muted: #858585;
+  --accent: #FFFFFF;
+  --accent-hover: #DEDEDE;
+  --accent-subtle: #1F1E1E;
+  --focus-ring: #FFFFFF;
 }
 
 html {
@@ -36,12 +44,44 @@ html {
 body {
   background-color: var(--bg-base);
   color: var(--text-primary);
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  font-family: var(--font-display), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
 }
 
 ::selection {
-  background-color: var(--accent);
-  color: #FFFFFF;
+  background-color: var(--bg-inverted);
+  color: var(--text-inverted);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.reveal-up {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-y, 28px), 0);
+  transition:
+    opacity 1s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
+    transform 1.5s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
+  will-change: opacity, transform;
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-up {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

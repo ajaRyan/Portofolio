@@ -6,6 +6,7 @@ export type Language = "en" | "id";
 
 export interface Translations {
   nav: {
+    home: string;
     about: string;
     skills: string;
     services: string;
@@ -20,6 +21,10 @@ export interface Translations {
   hero: {
     availability: string;
     location: string;
+    displayLine1: string;
+    displayLine2: string;
+    letsTalk: string;
+    scrollDown: string;
     headline: string;
     greetingIntro: string;
     greetingRole: string;
@@ -32,6 +37,9 @@ export interface Translations {
     learnMore: string;
     copyEmail: string;
     copied: string;
+  };
+  statement: {
+    text: string;
   };
   about: {
     title: string;
@@ -100,9 +108,10 @@ export interface Translations {
 const translations: Record<Language, Translations> = {
   en: {
     nav: {
+      home: "Home",
       about: "About",
       skills: "Capabilities",
-      services: "Services",
+      services: "Expertise",
       projects: "Projects",
       experience: "Experience",
       contact: "Contact",
@@ -112,20 +121,27 @@ const translations: Record<Language, Translations> = {
       langToggleTitle: "Switch to Indonesian (ID)",
     },
     hero: {
-      availability: "Available for select Junior engineering roles & architectural consulting",
-      location: "Riau Islands, Indonesia",
-      headline: "Engineering resilient distributed backends and craft-driven Software applications.",
-      greetingIntro: "Hi, I’m",
-      greetingRole: "I am a Software Engineer with a passion for building high-quality products.",
+      availability: "Available for Junior Software Developer roles & project collaborations",
+      location: "Batam, Indonesia",
+      displayLine1: "Software&",
+      displayLine2: "Systems",
+      letsTalk: "Let’s Talk",
+      scrollDown: "SCROLL DOWN",
+      headline: "Engineering resilient distributed backends and craft-driven software applications.",
+      greetingIntro: "Hello, I’m",
+      greetingRole: "a software developer based in Batam, building .NET backends, Kotlin Multiplatform mobile apps, and modern web interfaces.",
       focus01: "Creating practical software solutions for business applications.",
       focus02: "Building multi-platform software across .NET / C# backends, Kotlin Multiplatform mobile apps, and React web interfaces.",
       focus03: "Currently learning PHP, Laravel, and Go alongside clean architecture for maintainable web and mobile apps.",
       focusTag01: "01 // Focus",
       focusTag02: "02 // Focus",
       focusTag03: "03 // Focus",
-      learnMore: "Learn More About Me",
+      learnMore: "View Projects",
       copyEmail: "Copy Email",
-      copied: "Copied to clipboard",
+      copied: "Copied",
+    },
+    statement: {
+      text: "Multi-platform engineering for practical business systems",
     },
     about: {
       title: "About Me",
@@ -217,23 +233,24 @@ const translations: Record<Language, Translations> = {
     },
     contact: {
       badge: "Direct Outreach",
-      heading: "Let’s build something extraordinary.",
-      subheading: "When you need to hire software developers, I am available.",
-      connectLinkedin: "Connect on LinkedIn",
-      connectInstagram: "Connect on Instagram",
-      inspectGithub: "Inspect GitHub",
-      footnote: "Typically responding within 24 hours. No recruiter spam, please.",
+      heading: "Let’s talk!",
+      subheading: "Available for junior software developer roles and multi-platform engineering collaborations.",
+      connectLinkedin: "LinkedIn",
+      connectInstagram: "Instagram",
+      inspectGithub: "GitHub",
+      footnote: "Typically responding within 24 hours.",
     },
     footer: {
-      edgeBadge: "Static Build • Hosted at Edge • Zero Tracking",
-      craftedWith: "Hand-crafted with Next.js & Tailwind CSS.",
+      edgeBadge: "Static Export",
+      craftedWith: "Defrian Aidi Ansyah",
     },
   },
   id: {
     nav: {
+      home: "Beranda",
       about: "Tentang",
       skills: "Kapabilitas",
-      services: "Layanan",
+      services: "Keahlian",
       projects: "Proyek",
       experience: "Pengalaman",
       contact: "Kontak",
@@ -243,20 +260,27 @@ const translations: Record<Language, Translations> = {
       langToggleTitle: "Ganti ke Bahasa Inggris (EN)",
     },
     hero: {
-      availability: "Tersedia untuk peran Junior Engineering & konsultasi arsitektur sistem",
-      location: "Kepulauan Riau, Indonesia",
+      availability: "Tersedia untuk peran Junior Software Developer & kolaborasi proyek",
+      location: "Batam, Indonesia",
+      displayLine1: "Software&",
+      displayLine2: "Sistem",
+      letsTalk: "Mari Diskusi",
+      scrollDown: "GULIR KE BAWAH",
       headline: "Mengembangkan backend terdistribusi yang tangguh dan aplikasi software berstandar tinggi.",
       greetingIntro: "Halo, saya",
-      greetingRole: "Saya seorang Software Engineer dengan dedikasi tinggi membangun produk software berkualitas.",
+      greetingRole: "software developer di Batam yang membangun backend .NET, aplikasi mobile Kotlin Multiplatform, dan antarmuka web modern.",
       focus01: "Menciptakan solusi software praktis untuk aplikasi bisnis.",
       focus02: "Membangun software multi-platform di backend .NET / C#, aplikasi mobile Kotlin Multiplatform, dan antarmuka web React.",
       focus03: "Sedang mempelajari PHP, Laravel, dan Go bersama clean architecture untuk aplikasi web dan mobile yang mudah dirawat.",
       focusTag01: "01 // Fokus",
       focusTag02: "02 // Fokus",
       focusTag03: "03 // Fokus",
-      learnMore: "Pelajari Lebih Lanjut",
+      learnMore: "Lihat Proyek",
       copyEmail: "Salin Email",
-      copied: "Tersalin ke papan klip",
+      copied: "Tersalin",
+    },
+    statement: {
+      text: "Rekayasa multi-platform untuk sistem bisnis nyata",
     },
     about: {
       title: "Tentang Saya",
@@ -348,16 +372,16 @@ const translations: Record<Language, Translations> = {
     },
     contact: {
       badge: "Kontak Langsung",
-      heading: "Mari bangun sesuatu yang luar biasa bersama.",
-      subheading: "Ketika Anda membutuhkan software developer profesional, saya siap membantu.",
-      connectLinkedin: "Terhubung di LinkedIn",
-      connectInstagram: "Terhubung di Instagram",
-      inspectGithub: "Kunjungi GitHub",
-      footnote: "Biasanya merespons dalam waktu 24 jam. Terbuka untuk diskusi proyek dan kolaborasi.",
+      heading: "Mari diskusi!",
+      subheading: "Tersedia untuk peran junior software developer dan kolaborasi rekayasa multi-platform.",
+      connectLinkedin: "LinkedIn",
+      connectInstagram: "Instagram",
+      inspectGithub: "GitHub",
+      footnote: "Biasanya merespons dalam 24 jam.",
     },
     footer: {
-      edgeBadge: "Build Statis • Dihosting di Edge • Tanpa Pelacak",
-      craftedWith: "Dirancang dengan Next.js & Tailwind CSS.",
+      edgeBadge: "Build Statis",
+      craftedWith: "Defrian Aidi Ansyah",
     },
   },
 };

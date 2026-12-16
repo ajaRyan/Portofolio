@@ -1,24 +1,29 @@
 "use client";
 
 import { experiences } from "@/data/experience";
-import { Calendar, MapPin } from "lucide-react";
+import { Reveal } from "./Reveal";
 import { useLanguage } from "@/context/LanguageContext";
 
 export function ExperienceTimeline() {
   const { t, language } = useLanguage();
 
   return (
-    <div className="space-y-10">
-      <div className="space-y-2 max-w-2xl">
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+    <section
+      id="experience"
+      aria-label="Engineering Experience"
+      className="scroll-mt-24 max-w-[1216px] mx-auto px-5 sm:px-8 lg:px-10 py-16 sm:py-24 space-y-12 sm:space-y-16"
+    >
+      <Reveal className="space-y-3 max-w-2xl">
+        <h2 className="text-4xl sm:text-[48px] font-medium leading-[1.15] tracking-[-0.02em] text-[var(--text-primary)]">
           {t.experience.heading}
         </h2>
-        <p className="text-sm sm:text-base text-[var(--text-secondary)]">
+        <p className="text-base sm:text-[20px] leading-[1.45] tracking-[-0.01em] text-[var(--text-secondary)]">
           {t.experience.subheading}
         </p>
-      </div>
+      </Reveal>
 
-      <div className="space-y-8 relative before:absolute before:inset-0 before:left-3 sm:before:left-4 before:w-[1px] before:bg-[var(--border-subtle)]">
+      {/* Editorial Ledger Rows (hairline-separated, zero card boxes) */}
+      <div className="divide-y divide-[var(--border-subtle)] border-t border-b border-[var(--border-subtle)]">
         {experiences.map((exp, idx) => {
           const localized = language === "id" ? exp.id : undefined;
           const role = localized?.role ?? exp.role;
@@ -28,63 +33,54 @@ export function ExperienceTimeline() {
           const keyContributions = localized?.keyContributions ?? exp.keyContributions;
 
           return (
-            <div
-              key={`${exp.period}-${idx}`}
-              className="relative pl-8 sm:pl-10 space-y-4 group"
-            >
-              <span className="absolute left-[7px] sm:left-[11px] top-1.5 w-2.5 h-2.5 rounded-full border-2 border-[var(--bg-base)] bg-[var(--accent)]" />
+            <Reveal key={`${exp.period}-${idx}`} delay={idx * 0.06}>
+              <article className="py-10 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12">
+              {/* Left Meta Column */}
+              <div className="lg:col-span-4 space-y-1">
+                <p className="text-base sm:text-lg font-medium tracking-[-0.01em] text-[var(--text-primary)]">
+                  {exp.period}
+                </p>
+                <p className="text-sm sm:text-base text-[var(--text-muted)]">
+                  {location}
+                </p>
+              </div>
 
-              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8 space-y-4 hover:border-[var(--border-strong)] transition-colors">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-4">
-                  <div>
-                    <h3 className="text-lg sm:text-xl font-bold text-[var(--text-primary)]">
-                      {role}
-                    </h3>
-                    <div className="text-sm font-medium text-[var(--accent)]">
-                      {company}
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-[var(--text-muted)]">
-                    <span className="inline-flex items-center gap-1">
-                      <Calendar className="w-3.5 h-3.5" />
-                      {exp.period}
-                    </span>
-                    <span>•</span>
-                    <span className="inline-flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5" />
-                      {location}
-                    </span>
-                  </div>
+              {/* Right Content Column */}
+              <div className="lg:col-span-8 space-y-5">
+                <div className="space-y-1">
+                  <h3 className="text-2xl sm:text-[28px] font-medium leading-[1.25] tracking-[-0.015em] text-[var(--text-primary)]">
+                    {role}
+                  </h3>
+                  <p className="text-base sm:text-lg text-[var(--text-secondary)]">
+                    {company}
+                  </p>
                 </div>
 
-                <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                <p className="text-base sm:text-[18px] leading-[1.55] text-[var(--text-secondary)]">
                   {description}
                 </p>
 
-                <ul className="space-y-2 text-xs sm:text-sm text-[var(--text-secondary)] list-disc list-inside">
+                <ul className="space-y-2.5 text-sm sm:text-base text-[var(--text-secondary)]">
                   {keyContributions.map((bullet, bIdx) => (
-                    <li key={bIdx} className="leading-relaxed">
-                      {bullet}
+                    <li key={bIdx} className="flex items-start gap-3 leading-[1.55]">
+                      <span
+                        className="w-1.5 h-1.5 rounded-full bg-[var(--text-primary)] mt-2.5 shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>{bullet}</span>
                     </li>
                   ))}
                 </ul>
 
-                <div className="flex flex-wrap gap-1.5 pt-2">
-                  {exp.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2 py-0.5 rounded text-[11px] font-mono bg-[var(--bg-subtle)] text-[var(--text-muted)] border border-[var(--border-subtle)]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+                <p className="text-xs sm:text-sm text-[var(--text-muted)] pt-1">
+                  {exp.technologies.join(" · ")}
+                </p>
               </div>
-            </div>
+              </article>
+            </Reveal>
           );
         })}
       </div>
-    </div>
+    </section>
   );
 }

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { aboutMeData } from "@/data/about";
 import { CircularProgress } from "./CircularProgress";
+import { Reveal } from "./Reveal";
 import { useLanguage } from "@/context/LanguageContext";
 
 export function AboutMeSection() {
@@ -44,7 +45,6 @@ export function AboutMeSection() {
   };
 
   const handleImageError = () => {
-    // If local uploaded image is not found at /images/avatar.jpg, fallback to editorial AI portrait
     if (imgSrc !== aboutMeData.fallbackAvatarUrl) {
       setImgSrc(aboutMeData.fallbackAvatarUrl);
     }
@@ -53,73 +53,62 @@ export function AboutMeSection() {
   return (
     <section
       id="about"
-      aria-label="About Me & Core Engineering Competencies"
-      className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-10 lg:p-12 space-y-12 transition-all shadow-sm"
+      aria-label="About Me and Core Engineering Competencies"
+      className="scroll-mt-24 max-w-[1216px] mx-auto px-5 sm:px-8 lg:px-10 py-16 sm:py-24 space-y-16 sm:space-y-20"
     >
-      {/* 1. Header: Title & Subtitle */}
-      <div className="text-center space-y-2 max-w-2xl mx-auto">
-        <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
+      {/* Header */}
+      <Reveal className="space-y-3 max-w-2xl">
+        <h2 className="text-4xl sm:text-[48px] font-medium leading-[1.15] tracking-[-0.02em] text-[var(--text-primary)]">
           {t.about.title}
         </h2>
-        <p className="text-xs sm:text-sm font-mono tracking-wide text-[var(--text-secondary)]">
+        <p className="text-base sm:text-[20px] leading-[1.45] tracking-[-0.01em] text-[var(--text-secondary)]">
           {t.about.subtitle}
         </p>
-      </div>
+      </Reveal>
 
-      {/* Middle row: arch portrait photo and biography */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        {/* Left Column: Portrait with Architectural Rounded Arch Frame */}
-        <div className="lg:col-span-5 flex justify-center">
-          <div className="relative w-full max-w-[320px] sm:max-w-[360px] aspect-[3/4] rounded-t-[140px] sm:rounded-t-[160px] rounded-b-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-subtle)] shadow-md group">
+      {/* Editorial Portrait + Biography Split */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        <Reveal className="lg:col-span-5" y={32}>
+          <div className="relative w-full max-w-[380px] aspect-[4/5] rounded-[28px] sm:rounded-[32px] overflow-hidden bg-[var(--bg-surface)]">
             <Image
               src={imgSrc}
               alt="Portrait of Defrian Aidi Ansyah"
               fill
-              sizes="(max-width: 640px) 100vw, 360px"
+              sizes="(max-width: 640px) 100vw, 380px"
               priority
               onError={handleImageError}
               className="object-cover object-top grayscale hover:grayscale-0 transition-all duration-500"
             />
-            {/* Subtle bottom gradient vignette for depth */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-surface)]/40 via-transparent to-transparent pointer-events-none" />
           </div>
-        </div>
+        </Reveal>
 
-        {/* Right column: biography */}
-        <div className="lg:col-span-7 space-y-6">
-          <div className="space-y-4 text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)] font-normal">
-            <p className="text-justify sm:text-left">
-              {t.about.paragraph1}
-            </p>
-            <p className="text-justify sm:text-left">
-              {t.about.paragraph2}
-            </p>
-          </div>
-        </div>
+        <Reveal delay={0.1} className="lg:col-span-7 space-y-6 text-lg sm:text-[20px] leading-[1.55] tracking-[-0.01em] text-[var(--text-primary)]">
+          <p>{t.about.paragraph1}</p>
+          <p className="text-[var(--text-secondary)]">{t.about.paragraph2}</p>
+        </Reveal>
       </div>
 
-      {/* 3. Bottom Row: Horizontally Scrollable Circular Progress Skills (Ordered Descending) */}
-      <div className="pt-8 border-t border-[var(--border-subtle)] space-y-4">
-        <div className="flex items-center justify-between">
-          <div className="space-y-0.5">
-            <h3 className="text-sm font-semibold tracking-wide uppercase font-mono text-[var(--accent)]">
+      {/* Proficiencies Carousel */}
+      <Reveal className="pt-12 border-t border-[var(--border-subtle)] space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-1">
+            <h3 className="text-2xl sm:text-[28px] font-medium tracking-[-0.015em] text-[var(--text-primary)]">
               {t.about.proficienciesHeading}
             </h3>
-            <p className="text-xs text-[var(--text-secondary)]">
+            <p className="text-sm sm:text-base text-[var(--text-secondary)]">
               {t.about.proficienciesSubheading}
             </p>
           </div>
 
-          {/* Carousel Left / Right Navigation Controls */}
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => handleScroll("left")}
               disabled={!canScrollLeft}
               aria-label={t.about.scrollLeftAria}
-              className={`p-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-all min-h-[36px] min-w-[36px] flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[var(--accent)] ${
+              className={`w-11 h-11 rounded-full bg-[var(--bg-surface)] text-[var(--text-primary)] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${
                 canScrollLeft
-                  ? "hover:bg-[var(--bg-subtle)] opacity-100 cursor-pointer"
+                  ? "hover:bg-[var(--bg-subtle)] cursor-pointer"
                   : "opacity-35 cursor-not-allowed"
               }`}
             >
@@ -130,9 +119,9 @@ export function AboutMeSection() {
               onClick={() => handleScroll("right")}
               disabled={!canScrollRight}
               aria-label={t.about.scrollRightAria}
-              className={`p-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-all min-h-[36px] min-w-[36px] flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[var(--accent)] ${
+              className={`w-11 h-11 rounded-full bg-[var(--bg-surface)] text-[var(--text-primary)] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${
                 canScrollRight
-                  ? "hover:bg-[var(--bg-subtle)] opacity-100 cursor-pointer"
+                  ? "hover:bg-[var(--bg-subtle)] cursor-pointer"
                   : "opacity-35 cursor-not-allowed"
               }`}
             >
@@ -141,13 +130,12 @@ export function AboutMeSection() {
           </div>
         </div>
 
-        {/* Scrollable Track */}
         <div
           ref={scrollContainerRef}
           tabIndex={0}
           role="region"
           aria-label="Skills proficiency carousel, ordered descending"
-          className="flex items-center gap-6 sm:gap-8 overflow-x-auto pb-4 pt-2 no-scrollbar scroll-smooth focus:outline-none focus:ring-1 focus:ring-[var(--accent)] rounded-xl"
+          className="flex items-center gap-7 sm:gap-9 overflow-x-auto pb-2 pt-2 no-scrollbar scroll-smooth focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] rounded-2xl"
           style={{ scrollSnapType: "x mandatory", WebkitOverflowScrolling: "touch" }}
         >
           {allSkillsSorted.map((skill) => (
@@ -165,15 +153,15 @@ export function AboutMeSection() {
             </div>
           ))}
         </div>
-      </div>
+      </Reveal>
 
-      {/* Currently Learning section */}
-      <div className="pt-8 border-t border-[var(--border-subtle)] space-y-6">
-        <div className="space-y-0.5">
-          <h3 className="text-sm font-semibold tracking-wide uppercase font-mono text-[var(--accent-hover)] dark:text-[var(--accent)]">
+      {/* Currently Learning */}
+      <Reveal className="pt-12 border-t border-[var(--border-subtle)] space-y-8">
+        <div className="space-y-1">
+          <h3 className="text-2xl sm:text-[28px] font-medium tracking-[-0.015em] text-[var(--text-primary)]">
             {t.about.learningHeading}
           </h3>
-          <p className="text-xs text-[var(--text-secondary)]">
+          <p className="text-sm sm:text-base text-[var(--text-secondary)]">
             {t.about.learningSubheading}
           </p>
         </div>
@@ -181,30 +169,30 @@ export function AboutMeSection() {
         <div
           role="list"
           aria-label={t.about.learningHeading}
-          className="grid grid-cols-1 sm:grid-cols-3 gap-5"
+          className="grid grid-cols-1 sm:grid-cols-3 gap-6"
         >
           {currentlyLearning.map((item) => (
             <div
               key={item.id}
               role="listitem"
-              className="flex flex-col items-center text-center gap-3 p-5 rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-base)]/60 hover:border-[var(--accent)] transition-colors"
+              className="flex flex-col items-start gap-5 p-7 rounded-[28px] bg-[var(--bg-surface)]"
             >
               <CircularProgress
                 id={item.id}
                 name={item.name}
                 iconPath={item.icon}
-                size={96}
-                strokeWidth={6}
+                size={88}
+                strokeWidth={5}
                 variant="learning"
                 statusLabel={t.about.learningStatusLabel}
               />
-              <p className="text-xs text-[var(--text-secondary)] leading-relaxed max-w-[26ch]">
+              <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-[1.5]">
                 {language === "id" ? item.focusId : item.focusEn}
               </p>
             </div>
           ))}
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
