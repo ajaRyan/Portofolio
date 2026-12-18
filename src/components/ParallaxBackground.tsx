@@ -161,12 +161,26 @@ export function ParallaxBackground() {
     if (!svg) return;
 
     const circles = Array.from(svg.querySelectorAll<SVGCircleElement>(".bg-node"));
+    const layers = Array.from(document.querySelectorAll<HTMLElement>(".bg-layer"));
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     let clientX = Number.NaN;
     let clientY = Number.NaN;
 
     const render = () => {
       frame = 0;
+
+      if (motionQuery.matches) {
+        for (const layer of layers) {
+          layer.style.transform = "translate3d(0, 0, 0)";
+        }
+      } else {
+        for (const layer of layers) {
+          const speed = Number(layer.dataset.speed) || 0;
+          const offset = -Math.min(window.scrollY * speed, 72);
+          layer.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
+        }
+      }
 
       const rect = svg.getBoundingClientRect();
       const scale = Math.max(
@@ -228,12 +242,15 @@ export function ParallaxBackground() {
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule, { passive: true });
     window.addEventListener("blur", clear);
+    motionQuery.addEventListener("change", schedule);
+    schedule();
 
     return () => {
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       window.removeEventListener("blur", clear);
+      motionQuery.removeEventListener("change", schedule);
       if (frame !== 0) cancelAnimationFrame(frame);
     };
   }, [mobile, nodes]);
