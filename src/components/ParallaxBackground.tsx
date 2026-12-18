@@ -1,18 +1,35 @@
 "use client";
 
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 
 const SCENE_SEED = 0x5eed1a7;
 const VIEWBOX_WIDTH = 1200;
 const VIEWBOX_HEIGHT = 900;
 const DESKTOP_STARS = 84;
 const MOBILE_STARS = 32;
+const DESKTOP_NODES = 14;
+const MOBILE_NODES = 8;
 
 interface Star {
   x: number;
   y: number;
   radius: number;
   opacity: number;
+  duration: number;
+  delay: number;
+}
+
+interface StarNode {
+  id: number;
+  x: number;
+  y: number;
+  radius: number;
+  opacity: number;
+}
+
+interface Edge {
+  a: number;
+  b: number;
 }
 
 function createRandom(seed: number) {
@@ -39,30 +56,89 @@ function createStars(count: number) {
   const random = createRandom(SCENE_SEED);
 
   return Array.from({ length: count }, () => {
-    let x = 0;
-    let y = 0;
+    let percentX = 0;
+    let percentY = 0;
 
     for (let attempt = 0; attempt < 10; attempt += 1) {
-      x = between(random, 2, 98);
-      y = between(random, 4, 96);
-      if (!inHeroTextArea(x, y) || random() < 0.24) break;
+      percentX = between(random, 2, 98);
+      percentY = between(random, 4, 96);
+      if (!inHeroTextArea(percentX, percentY) || random() < 0.24) break;
     }
 
     return {
-      x: Number(x.toFixed(2)),
-      y: Number(y.toFixed(2)),
+      x: (percentX / 100) * VIEWBOX_WIDTH,
+      y: (percentY / 100) * VIEWBOX_HEIGHT,
       radius: Number(between(random, 0.7, 1.8).toFixed(2)),
       opacity: Number(between(random, 0.45, 1).toFixed(2)),
+      duration: Number(between(random, 4, 9).toFixed(2)),
+      delay: Number(between(random, 0, 9).toFixed(2)),
     };
   });
 }
 
+function createNodes(count: number) {
+  const random = createRandom(SCENE_SEED ^ 0x9e3779b9);
+
+  return Array.from({ length: count }, (_, id) => {
+    let percentX = 0;
+    let percentY = 0;
+
+    for (let attempt = 0; attempt < 10; attempt += 1) {
+      percentX = between(random, 7, 93);
+      percentY = between(random, 12, 88);
+      if (!inHeroTextArea(percentX, percentY) || random() < 0.22) break;
+    }
+
+    return {
+      id,
+      x: (percentX / 100) * VIEWBOX_WIDTH,
+      y: (percentY / 100) * VIEWBOX_HEIGHT,
+      radius: Number(between(random, 2.8, 4.2).toFixed(2)),
+      opacity: Number(between(random, 0.75, 1).toFixed(2)),
+    };
+  });
+}
+
+function createEdges(nodes: StarNode[], mobile: boolean) {
+  const maxDistance = mobile ? 430 : 350;
+  const limit = mobile ? 10 : 20;
+  const seen = new Set<string>();
+  const edges: Edge[] = [];
+
+  for (const node of nodes) {
+    const nearest = nodes
+      .filter((other) => other.id !== node.id)
+      .map((other) => ({
+        id: other.id,
+        distance: Math.hypot(node.x - other.x, node.y - other.y),
+      }))
+      .filter((candidate) => candidate.distance <= maxDistance)
+      .sort((a, b) => a.distance - b.distance)
+      .slice(0, 2);
+
+    for (const candidate of nearest) {
+      const key =
+        node.id < candidate.id
+          ? `${node.id}:${candidate.id}`
+          : `${candidate.id}:${node.id}`;
+      if (seen.has(key)) continue;
+
+      seen.add(key);
+      edges.push({ a: node.id, b: candidate.id });
+      if (edges.length >= limit) return edges;
+    }
+  }
+
+  return edges;
+}
+
 export function ParallaxBackground() {
-  const [starCount, setStarCount] = useState(DESKTOP_STARS);
+  const [mobile, setMobile] = useState(false);
+  const nodesSvgRef = useRef<SVGSVGElement>(null);
 
   useEffect(() => {
     const query = window.matchMedia("(max-width: 639px)");
-    const sync = () => setStarCount(query.matches ? MOBILE_STARS : DESKTOP_STARS);
+    const sync = () => setMobile(query.matches);
 
     sync();
     query.addEventListener("change", sync);
@@ -70,7 +146,97 @@ export function ParallaxBackground() {
     return () => query.removeEventListener("change", sync);
   }, []);
 
-  const stars = useMemo(() => createStars(starCount), [starCount]);
+  const stars = useMemo(
+    () => createStars(mobile ? MOBILE_STARS : DESKTOP_STARS),
+    [mobile]
+  );
+  const nodes = useMemo(
+    () => createNodes(mobile ? MOBILE_NODES : DESKTOP_NODES),
+    [mobile]
+  );
+  const edges = useMemo(() => createEdges(nodes, mobile), [nodes, mobile]);
+
+  useEffect(() => {
+    const svg = nodesSvgRef.current;
+    if (!svg) return;
+
+    const circles = Array.from(svg.querySelectorAll<SVGCircleElement>(".bg-node"));
+    let frame = 0;
+    let clientX = Number.NaN;
+    let clientY = Number.NaN;
+
+    const render = () => {
+      frame = 0;
+
+      const rect = svg.getBoundingClientRect();
+      const scale = Math.max(
+        rect.width / VIEWBOX_WIDTH,
+        rect.height / VIEWBOX_HEIGHT
+      );
+      const offsetX = (rect.width - VIEWBOX_WIDTH * scale) / 2;
+      const offsetY = (rect.height - VIEWBOX_HEIGHT * scale) / 2;
+      const pointerX = (clientX - rect.left - offsetX) / scale;
+      const pointerY = (clientY - rect.top - offsetY) / scale;
+      const radius = mobile ? 150 : 190;
+
+      let closestIndex = -1;
+      let closestDistance = Number.POSITIVE_INFINITY;
+      const strengths: number[] = [];
+
+      circles.forEach((circle, index) => {
+        const node = nodes[index];
+        const distance = Number.isFinite(clientX)
+          ? Math.hypot(pointerX - node.x, pointerY - node.y)
+          : Number.POSITIVE_INFINITY;
+        const strength =
+          distance < radius ? Math.pow(1 - distance / radius, 2) : 0;
+
+        circle.style.setProperty("--node-lit", strength.toFixed(3));
+        strengths.push(strength);
+
+        if (distance < closestDistance) {
+          closestDistance = distance;
+          closestIndex = index;
+        }
+      });
+
+      circles.forEach((circle, index) => {
+        circle.classList.toggle(
+          "is-lit",
+          strengths[index] > 0.18 && index === closestIndex
+        );
+      });
+    };
+
+    const schedule = () => {
+      if (frame === 0) frame = requestAnimationFrame(render);
+    };
+
+    const onPointerMove = (event: PointerEvent) => {
+      clientX = event.clientX;
+      clientY = event.clientY;
+      schedule();
+    };
+
+    const clear = () => {
+      clientX = Number.NaN;
+      clientY = Number.NaN;
+      schedule();
+    };
+
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    window.addEventListener("blur", clear);
+
+    return () => {
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("blur", clear);
+      if (frame !== 0) cancelAnimationFrame(frame);
+    };
+  }, [mobile, nodes]);
 
   return (
     <div className="bg-scene" aria-hidden="true">
@@ -86,15 +252,57 @@ export function ParallaxBackground() {
             <circle
               key={index}
               className="bg-star"
-              cx={(star.x / 100) * VIEWBOX_WIDTH}
-              cy={(star.y / 100) * VIEWBOX_HEIGHT}
+              cx={star.x}
+              cy={star.y}
               r={star.radius}
-              style={{ "--star-opacity": star.opacity } as CSSProperties}
+              style={
+                {
+                  "--star-opacity": star.opacity,
+                  "--twinkle-duration": `${star.duration}s`,
+                  "--twinkle-delay": `-${star.delay}s`,
+                } as CSSProperties
+              }
             />
           ))}
         </svg>
       </div>
-      <div className="bg-layer bg-layer--nodes" data-layer="nodes" data-speed="0.08" />
+
+      <div className="bg-layer bg-layer--nodes" data-layer="nodes" data-speed="0.08">
+        <svg
+          ref={nodesSvgRef}
+          className="bg-sky"
+          viewBox={`0 0 ${VIEWBOX_WIDTH} ${VIEWBOX_HEIGHT}`}
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <g>
+            {edges.map((edge, index) => (
+              <line
+                key={index}
+                className="bg-line"
+                x1={nodes[edge.a].x}
+                y1={nodes[edge.a].y}
+                x2={nodes[edge.b].x}
+                y2={nodes[edge.b].y}
+              />
+            ))}
+          </g>
+          <g>
+            {nodes.map((node) => (
+              <circle
+                key={node.id}
+                className="bg-node"
+                cx={node.x}
+                cy={node.y}
+                r={node.radius}
+                style={{ "--node-opacity": node.opacity } as CSSProperties}
+              />
+            ))}
+          </g>
+        </svg>
+      </div>
+
       <div className="bg-layer bg-layer--hole" data-layer="hole" data-speed="0.13" />
     </div>
   );
