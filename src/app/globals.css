@@ -88,7 +88,7 @@ body {
 
 .bg-scene {
   --scene-grid: rgba(0, 0, 0, 0.06);
-  --scene-window: rgba(255, 255, 255, 0.7);
+  --bg-scene-window: rgba(255, 255, 255, 0.7);
   --scene-silhouette: #e6e6e6;
   --scene-rack: #d6d6d6;
   --scene-node: var(--accent);
@@ -108,7 +108,7 @@ body {
 
 .dark .bg-scene {
   --scene-grid: rgba(255, 255, 255, 0.05);
-  --scene-window: rgba(255, 255, 255, 0.24);
+  --bg-scene-window: rgba(255, 255, 255, 0.24);
   --scene-silhouette: #0d0d0d;
   --scene-rack: #151515;
 }
