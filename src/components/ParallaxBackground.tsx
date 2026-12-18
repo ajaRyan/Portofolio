@@ -9,6 +9,10 @@ const DESKTOP_STARS = 84;
 const MOBILE_STARS = 32;
 const DESKTOP_NODES = 14;
 const MOBILE_NODES = 8;
+const DESKTOP_PARTICLES = 3;
+const MOBILE_PARTICLES = 2;
+const HOLE_DESKTOP = { x: 960, y: 300 };
+const HOLE_MOBILE = { x: 700, y: 145 };
 
 interface Star {
   x: number;
@@ -30,6 +34,15 @@ interface StarNode {
 interface Edge {
   a: number;
   b: number;
+}
+
+interface Particle {
+  radius: number;
+  angle: number;
+  duration: number;
+  delay: number;
+  size: number;
+  direction: "normal" | "reverse";
 }
 
 function createRandom(seed: number) {
@@ -132,6 +145,23 @@ function createEdges(nodes: StarNode[], mobile: boolean) {
   return edges;
 }
 
+function createParticles(count: number, mobile: boolean): Particle[] {
+  const random = createRandom(SCENE_SEED ^ 0x85ebca6b);
+  const minRadius = mobile ? 50 : 92;
+  const maxRadius = mobile ? 62 : 118;
+
+  return Array.from({ length: count }, () => ({
+    radius: Number(between(random, minRadius, maxRadius).toFixed(2)),
+    angle: Number(between(random, 0, 360).toFixed(2)),
+    duration: Number(
+      between(random, mobile ? 18 : 26, mobile ? 30 : 44).toFixed(2)
+    ),
+    delay: Number(between(random, 0, 18).toFixed(2)),
+    size: Number(between(random, 1.6, mobile ? 2.4 : 3).toFixed(2)),
+    direction: random() > 0.5 ? "reverse" : "normal",
+  }));
+}
+
 export function ParallaxBackground() {
   const [mobile, setMobile] = useState(false);
   const nodesSvgRef = useRef<SVGSVGElement>(null);
@@ -155,6 +185,11 @@ export function ParallaxBackground() {
     [mobile]
   );
   const edges = useMemo(() => createEdges(nodes, mobile), [nodes, mobile]);
+  const particles = useMemo(
+    () => createParticles(mobile ? MOBILE_PARTICLES : DESKTOP_PARTICLES, mobile),
+    [mobile]
+  );
+  const hole = mobile ? HOLE_MOBILE : HOLE_DESKTOP;
 
   useEffect(() => {
     const svg = nodesSvgRef.current;
@@ -320,7 +355,41 @@ export function ParallaxBackground() {
         </svg>
       </div>
 
-      <div className="bg-layer bg-layer--hole" data-layer="hole" data-speed="0.13" />
+      <div className="bg-layer bg-layer--hole" data-layer="hole" data-speed="0.13">
+        <svg
+          className="bg-sky"
+          viewBox={`0 0 ${VIEWBOX_WIDTH} ${VIEWBOX_HEIGHT}`}
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <g className="bg-hole-system" transform={`translate(${hole.x} ${hole.y})`}>
+            <circle className="bg-hole-core" r={mobile ? 24 : 46} />
+            <circle className="bg-hole-ring" r={mobile ? 36 : 70} pathLength={100} />
+            {particles.map((particle, index) => (
+              <g
+                key={index}
+                className="bg-orbit"
+                style={
+                  {
+                    "--orbit-angle": `${particle.angle}deg`,
+                    "--orbit-duration": `${particle.duration}s`,
+                    "--orbit-delay": `-${particle.delay}s`,
+                    "--orbit-direction": particle.direction,
+                  } as CSSProperties
+                }
+              >
+                <circle
+                  className="bg-particle"
+                  cx={particle.radius}
+                  cy={0}
+                  r={particle.size}
+                />
+              </g>
+            ))}
+          </g>
+        </svg>
+      </div>
     </div>
   );
 }

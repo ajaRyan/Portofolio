@@ -195,6 +195,59 @@ body {
   filter: drop-shadow(0 0 5px color-mix(in srgb, var(--star) 65%, transparent));
 }
 
+.bg-hole-core {
+  fill: var(--hole);
+  stroke: var(--ring);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.92;
+}
+
+.bg-hole-ring {
+  fill: none;
+  stroke: var(--ring);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 62 16 4 18;
+  opacity: 0.58;
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: bg-ring-spin 48s linear infinite;
+}
+
+.bg-orbit {
+  transform: rotate(var(--orbit-angle, 0deg));
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: bg-orbit-spin var(--orbit-duration, 28s) linear
+    var(--orbit-delay, 0s) infinite;
+  animation-direction: var(--orbit-direction, normal);
+}
+
+.bg-particle {
+  fill: var(--ring);
+  opacity: 0.72;
+}
+
+[data-theme="dark"] .bg-hole-ring {
+  filter: drop-shadow(0 0 7px color-mix(in srgb, var(--ring) 38%, transparent));
+}
+
+@keyframes bg-ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bg-orbit-spin {
+  from {
+    transform: rotate(var(--orbit-angle, 0deg));
+  }
+  to {
+    transform: rotate(calc(var(--orbit-angle, 0deg) + 360deg));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .bg-layer {
     transform: none !important;
@@ -207,5 +260,10 @@ body {
 
   .bg-node {
     transition: none !important;
+  }
+
+  .bg-hole-ring,
+  .bg-orbit {
+    animation: none !important;
   }
 }
