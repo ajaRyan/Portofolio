@@ -43,7 +43,7 @@ export default function RootLayout({
     <html lang="en" className={dmSans.variable} suppressHydrationWarning>
       <body className="min-h-screen flex flex-col bg-[var(--bg-base)] text-[var(--text-primary)]">
         <ParallaxBackground />
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+        <ThemeProvider attribute="data-theme" defaultTheme="system" enableSystem>
           <LanguageProvider>
             <div className="relative z-[1] flex flex-1 flex-col">
               <Navbar />

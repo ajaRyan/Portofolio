@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @source "../";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 :root {
   --bg-base: #FFFFFF;
   --bg-surface: #F9F9F9;
@@ -17,9 +19,43 @@
   --accent-hover: #282828;
   --accent-subtle: #F2F2F2;
   --focus-ring: #000000;
+  --bg: var(--bg-base);
+  --star: #5F5F5F;
+  --line: #9A9A9A;
+  --hole: #000000;
+  --ring: #B0B0B0;
+  --star-strength: 0.34;
+  --line-strength: 0.5;
 }
 
-.dark {
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg-base: #000000;
+    --bg-surface: #141414;
+    --bg-subtle: #1F1E1E;
+    --bg-elevated: #282828;
+    --bg-inverted: #FFFFFF;
+    --text-inverted: #000000;
+    --border-subtle: #242424;
+    --border-strong: #424242;
+    --text-primary: #FFFFFF;
+    --text-secondary: #C4C4C4;
+    --text-muted: #858585;
+    --accent: #FFFFFF;
+    --accent-hover: #DEDEDE;
+    --accent-subtle: #1F1E1E;
+    --focus-ring: #FFFFFF;
+    --bg: var(--bg-base);
+    --star: #E4E4E4;
+    --line: #747474;
+    --hole: #000000;
+    --ring: #A3A3A3;
+    --star-strength: 0.72;
+    --line-strength: 0.58;
+  }
+}
+
+[data-theme="dark"] {
   --bg-base: #000000;
   --bg-surface: #141414;
   --bg-subtle: #1F1E1E;
@@ -35,6 +71,13 @@
   --accent-hover: #DEDEDE;
   --accent-subtle: #1F1E1E;
   --focus-ring: #FFFFFF;
+  --bg: var(--bg-base);
+  --star: #E4E4E4;
+  --line: #747474;
+  --hole: #000000;
+  --ring: #A3A3A3;
+  --star-strength: 0.72;
+  --line-strength: 0.58;
 }
 
 html {
@@ -87,37 +130,12 @@ body {
 }
 
 .bg-scene {
-  --scene-grid: rgba(0, 0, 0, 0.06);
-  --bg-scene-window: rgba(255, 255, 255, 0.7);
-  --scene-silhouette: #e6e6e6;
-  --scene-rack: #d6d6d6;
-  --scene-node: var(--accent);
-  --scene-packet: var(--accent);
   position: fixed;
   inset: 0;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    var(--bg-base) 0%,
-    var(--bg-surface) 62%,
-    var(--bg-base) 100%
-  );
-}
-
-.dark .bg-scene {
-  --scene-grid: rgba(255, 255, 255, 0.05);
-  --bg-scene-window: rgba(255, 255, 255, 0.24);
-  --scene-silhouette: #0d0d0d;
-  --scene-rack: #151515;
-}
-
-.bg-symbols {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
+  background: var(--bg);
 }
 
 .bg-layer {
@@ -125,150 +143,23 @@ body {
   inset: -6vh 0;
   transform: translate3d(0, 0, 0);
   will-change: transform;
+  pointer-events: none;
 }
 
-.bg-layer--far {
-  opacity: 0.42;
-  background-image:
-    linear-gradient(to right, var(--scene-grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--scene-grid) 1px, transparent 1px);
-  background-size: 72px 72px;
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    #000 18%,
-    #000 82%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    #000 18%,
-    #000 82%,
-    transparent 100%
-  );
-}
-
-.bg-layer--mid {
-  opacity: 0.62;
-}
-
-.bg-layer--near {
-  opacity: 0.85;
-}
-
-.bg-item {
-  position: absolute;
-  transform: translate3d(-50%, -50%, 0);
-}
-
-.bg-item--bottom {
-  transform: translate3d(-50%, -100%, 0);
-}
-
-.bg-shape {
+.bg-sky {
   display: block;
   width: 100%;
   height: 100%;
-  transform-origin: center;
 }
 
-.bg-shape--node {
-  color: var(--scene-node);
-  animation: bg-node-pulse var(--motion-duration, 12s) ease-in-out
-    var(--motion-delay, 0s) infinite;
-}
-
-.bg-shape--packet {
-  color: var(--scene-packet);
-  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--scene-packet) 55%, transparent));
-  animation: bg-packet-travel var(--motion-duration, 10s) linear
-    var(--motion-delay, 0s) infinite;
-}
-
-.bg-shape--rack {
-  color: var(--scene-rack);
-  animation: bg-rack-shift var(--motion-duration, 14s) ease-in-out
-    var(--motion-delay, 0s) infinite;
-}
-
-.bg-shape--building {
-  color: var(--scene-silhouette);
-  animation: bg-skyline-shift var(--motion-duration, 24s) ease-in-out
-    var(--motion-delay, 0s) infinite;
-}
-
-@keyframes bg-node-pulse {
-  0%,
-  100% {
-    opacity: 0.35;
-    transform: translate3d(0, 0, 0) scale(0.85);
-  }
-  50% {
-    opacity: 0.9;
-    transform: translate3d(0, 0, 0) scale(1.15);
-  }
-}
-
-@keyframes bg-packet-travel {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 0, 0);
-  }
-  12% {
-    opacity: 0.95;
-  }
-  85% {
-    opacity: 0.95;
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(var(--travel-x, 0px), var(--travel-y, 0px), 0);
-  }
-}
-
-@keyframes bg-rack-shift {
-  0%,
-  100% {
-    opacity: 0.72;
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    opacity: 1;
-    transform: translate3d(0, -2px, 0);
-  }
-}
-
-@keyframes bg-skyline-shift {
-  0%,
-  100% {
-    opacity: 0.86;
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    opacity: 1;
-    transform: translate3d(0, -4px, 0);
-  }
-}
-
-@media (max-width: 639px) {
-  .bg-layer--far {
-    background-size: 48px 48px;
-  }
+.bg-star {
+  fill: var(--star);
+  opacity: calc(var(--star-opacity, 0.6) * var(--star-strength, 1));
 }
 
 @media (prefers-reduced-motion: reduce) {
   .bg-layer {
     transform: none !important;
     will-change: auto;
-  }
-
-  .bg-shape {
-    animation: none !important;
-    transform: none !important;
-  }
-
-  .bg-shape--packet {
-    opacity: 0.8;
   }
 }
