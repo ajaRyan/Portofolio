@@ -85,3 +85,190 @@ body {
     transition: none;
   }
 }
+
+.bg-scene {
+  --scene-grid: rgba(0, 0, 0, 0.06);
+  --scene-window: rgba(255, 255, 255, 0.7);
+  --scene-silhouette: #e6e6e6;
+  --scene-rack: #d6d6d6;
+  --scene-node: var(--accent);
+  --scene-packet: var(--accent);
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    var(--bg-base) 0%,
+    var(--bg-surface) 62%,
+    var(--bg-base) 100%
+  );
+}
+
+.dark .bg-scene {
+  --scene-grid: rgba(255, 255, 255, 0.05);
+  --scene-window: rgba(255, 255, 255, 0.24);
+  --scene-silhouette: #0d0d0d;
+  --scene-rack: #151515;
+}
+
+.bg-symbols {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.bg-layer {
+  position: absolute;
+  inset: -6vh 0;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.bg-layer--far {
+  opacity: 0.42;
+  background-image:
+    linear-gradient(to right, var(--scene-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--scene-grid) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 18%,
+    #000 82%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 18%,
+    #000 82%,
+    transparent 100%
+  );
+}
+
+.bg-layer--mid {
+  opacity: 0.62;
+}
+
+.bg-layer--near {
+  opacity: 0.85;
+}
+
+.bg-item {
+  position: absolute;
+  transform: translate3d(-50%, -50%, 0);
+}
+
+.bg-item--bottom {
+  transform: translate3d(-50%, -100%, 0);
+}
+
+.bg-shape {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: center;
+}
+
+.bg-shape--node {
+  color: var(--scene-node);
+  animation: bg-node-pulse var(--motion-duration, 12s) ease-in-out
+    var(--motion-delay, 0s) infinite;
+}
+
+.bg-shape--packet {
+  color: var(--scene-packet);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--scene-packet) 55%, transparent));
+  animation: bg-packet-travel var(--motion-duration, 10s) linear
+    var(--motion-delay, 0s) infinite;
+}
+
+.bg-shape--rack {
+  color: var(--scene-rack);
+  animation: bg-rack-shift var(--motion-duration, 14s) ease-in-out
+    var(--motion-delay, 0s) infinite;
+}
+
+.bg-shape--building {
+  color: var(--scene-silhouette);
+  animation: bg-skyline-shift var(--motion-duration, 24s) ease-in-out
+    var(--motion-delay, 0s) infinite;
+}
+
+@keyframes bg-node-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translate3d(0, 0, 0) scale(0.85);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate3d(0, 0, 0) scale(1.15);
+  }
+}
+
+@keyframes bg-packet-travel {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  12% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--travel-x, 0px), var(--travel-y, 0px), 0);
+  }
+}
+
+@keyframes bg-rack-shift {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+@keyframes bg-skyline-shift {
+  0%,
+  100% {
+    opacity: 0.86;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@media (max-width: 639px) {
+  .bg-layer--far {
+    background-size: 48px 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-layer {
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .bg-shape {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .bg-shape--packet {
+    opacity: 0.8;
+  }
+}

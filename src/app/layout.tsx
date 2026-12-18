@@ -4,6 +4,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { ParallaxBackground } from "@/components/ParallaxBackground";
 import { profile } from "@/data/profile";
 import "./globals.css";
 
@@ -41,13 +42,16 @@ export default function RootLayout({
   return (
     <html lang="en" className={dmSans.variable} suppressHydrationWarning>
       <body className="min-h-screen flex flex-col bg-[var(--bg-base)] text-[var(--text-primary)]">
+        <ParallaxBackground />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <LanguageProvider>
-            <Navbar />
-            <main className="flex-1 w-full">
-              {children}
-            </main>
-            <Footer />
+            <div className="relative z-[1] flex flex-1 flex-col">
+              <Navbar />
+              <main className="flex-1 w-full">
+                {children}
+              </main>
+              <Footer />
+            </div>
           </LanguageProvider>
         </ThemeProvider>
       </body>
