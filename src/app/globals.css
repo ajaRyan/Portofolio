@@ -329,6 +329,63 @@ body {
   stroke-dashoffset: 0;
 }
 
+.is-drawing .constellation-edge {
+  animation: constellation-draw var(--dur) var(--delay) linear forwards;
+}
+
+.is-erasing .constellation-edge {
+  animation: constellation-erase var(--erase-dur, var(--dur))
+    var(--erase-delay, var(--delay)) linear forwards;
+}
+
+@keyframes constellation-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes constellation-erase {
+  from {
+    stroke-dashoffset: var(--erase-from, 0);
+  }
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+
+.constellation-timer {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.is-holding .constellation-timer {
+  animation: constellation-hold var(--hold-duration, 1.8s) linear forwards;
+}
+
+.is-gap .constellation-timer {
+  animation: constellation-gap var(--gap-duration, 0.8s) linear forwards;
+}
+
+@keyframes constellation-hold {
+  from,
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes constellation-gap {
+  from,
+  to {
+    opacity: 0;
+  }
+}
+
 .constellation-glow {
   display: var(--constellation-glow-display, none);
 }
@@ -341,6 +398,29 @@ body {
 .constellation-star {
   fill: var(--text-primary);
   opacity: var(--constellation-star-opacity, 0.9);
+}
+
+.constellation-stars {
+  opacity: 0;
+}
+
+.is-static .constellation-stars,
+.is-drawing .constellation-stars,
+.is-erasing .constellation-stars {
+  opacity: 1;
+}
+
+.is-drawing .constellation-stars {
+  animation: constellation-stars-in 700ms ease-out both;
+}
+
+@keyframes constellation-stars-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .constellation-label {
@@ -414,5 +494,14 @@ body {
   .constellation-edge {
     animation: none !important;
     stroke-dashoffset: 0 !important;
+  }
+
+  .constellation-stars {
+    animation: none !important;
+    opacity: 1;
+  }
+
+  .constellation-timer {
+    animation: none !important;
   }
 }

@@ -1,14 +1,32 @@
 "use client";
 
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type AnimationEvent,
+  type CSSProperties,
+} from "react";
 import { CONSTELLATIONS } from "@/app/constellations";
 import { SLOTS, type ConstellationSlot } from "@/app/constellationsCoordinate";
 
 const ORDER = ["orion", "crux", "lyra"];
+const ACTIVE_INDEX = 0;
+const ACTIVE_SLOT = 0;
+const DRAW_MS = 3000;
+const HOLD_DURATION = "1.8s";
+const GAP_DURATION = "0.8s";
+const MIN_ERASE_DURATION = 0.001;
+
+type Phase = "idle" | "draw" | "hold" | "erase" | "gap";
+type Mode = "pending" | "animated" | "static" | "debug";
 
 interface EdgeGeometry {
   key: string;
   d: string;
+  dur: number;
+  delay: number;
 }
 
 interface StarGeometry {
@@ -22,6 +40,12 @@ interface Geometry {
   stars: StarGeometry[];
 }
 
+interface EraseOverride {
+  from: number;
+  dur: number;
+  delay: number;
+}
+
 function buildGeometry(key: string): Geometry {
   const constellation = CONSTELLATIONS[key];
 
@@ -31,13 +55,28 @@ function buildGeometry(key: string): Geometry {
     y,
   }));
 
-  const edges = constellation.edges.map(([from, to]) => {
+  const lengths = constellation.edges.map(([from, to]) => {
     const [x1, y1] = constellation.stars[from];
     const [x2, y2] = constellation.stars[to];
+    return Math.hypot(x2 - x1, y2 - y1);
+  });
+
+  const totalLength = lengths.reduce((sum, length) => sum + length, 0) || 1;
+  const drawSeconds = DRAW_MS / 1000;
+  let cursor = 0;
+
+  const edges = constellation.edges.map(([from, to], index) => {
+    const [x1, y1] = constellation.stars[from];
+    const [x2, y2] = constellation.stars[to];
+    const dur = (lengths[index] / totalLength) * drawSeconds;
+    const delay = cursor;
+    cursor += dur;
 
     return {
       key: `${from}-${to}`,
       d: `M ${x1} ${y1} L ${x2} ${y2}`,
+      dur,
+      delay,
     };
   });
 
@@ -54,12 +93,32 @@ function slotStyle(slot: ConstellationSlot): CSSProperties {
   } as CSSProperties;
 }
 
+function edgeStyle(
+  edge: EdgeGeometry,
+  override?: EraseOverride
+): CSSProperties {
+  const style: Record<string, string | number> = {
+    "--dur": `${edge.dur}s`,
+    "--delay": `${edge.delay}s`,
+  };
+
+  if (override) {
+    style["--erase-from"] = override.from;
+    style["--erase-dur"] = `${override.dur}s`;
+    style["--erase-delay"] = `${override.delay}s`;
+  }
+
+  return style as CSSProperties;
+}
+
 function ConstellationSvg({
   geometry,
   labels,
+  overrides,
 }: {
   geometry: Geometry;
   labels: boolean;
+  overrides?: EraseOverride[] | null;
 }) {
   return (
     <svg
@@ -69,23 +128,25 @@ function ConstellationSvg({
       focusable="false"
     >
       <g className="constellation-glow">
-        {geometry.edges.map((edge) => (
+        {geometry.edges.map((edge, index) => (
           <path
             key={`glow-${edge.key}`}
             className="constellation-edge constellation-edge--glow"
             d={edge.d}
             pathLength={1}
             data-glow="true"
+            style={edgeStyle(edge, overrides?.[index])}
           />
         ))}
       </g>
       <g>
-        {geometry.edges.map((edge) => (
+        {geometry.edges.map((edge, index) => (
           <path
             key={edge.key}
             className="constellation-edge"
             d={edge.d}
             pathLength={1}
+            style={edgeStyle(edge, overrides?.[index])}
           />
         ))}
       </g>
@@ -115,40 +176,186 @@ function ConstellationSvg({
 }
 
 export function ConstellationField() {
-  const [debug, setDebug] = useState(false);
+  const [mode, setMode] = useState<Mode>("pending");
+  const [phase, setPhase] = useState<Phase>("idle");
+  const [overrides, setOverrides] = useState<EraseOverride[] | null>(null);
 
-  useEffect(() => {
-    setDebug(new URLSearchParams(window.location.search).get("debug") === "1");
-  }, []);
+  const phaseRef = useRef<Phase>("idle");
+  const startedAtRef = useRef(0);
+  const endedRef = useRef(0);
 
   const geometries = useMemo(() => ORDER.map(buildGeometry), []);
+  const geometry = geometries[ACTIVE_INDEX];
+  const slot = SLOTS[ACTIVE_SLOT];
+
+  const geometryRef = useRef(geometry);
+  geometryRef.current = geometry;
+
+  const enterPhase = (next: Phase) => {
+    phaseRef.current = next;
+    startedAtRef.current = performance.now();
+    endedRef.current = 0;
+    setPhase(next);
+  };
+
+  const beginDraw = () => {
+    setOverrides(null);
+    enterPhase("draw");
+  };
+
+  const skipToErase = () => {
+    if (phaseRef.current === "hold") {
+      setOverrides(null);
+      enterPhase("erase");
+      return;
+    }
+    if (phaseRef.current !== "draw") return;
+
+    const elapsed = (performance.now() - startedAtRef.current) / 1000;
+    const next = geometryRef.current.edges.map((edge) => {
+      const progress = Math.min(
+        1,
+        Math.max(0, (elapsed - edge.delay) / edge.dur)
+      );
+
+      if (progress >= 1) return { from: 0, dur: edge.dur, delay: 0 };
+      if (progress <= 0) {
+        return { from: 1, dur: MIN_ERASE_DURATION, delay: 0 };
+      }
+      return { from: 1 - progress, dur: edge.dur, delay: 0 };
+    });
+
+    setOverrides(next);
+    enterPhase("erase");
+  };
+
+  const beginDrawRef = useRef(beginDraw);
+  beginDrawRef.current = beginDraw;
+  const skipToEraseRef = useRef(skipToErase);
+  skipToEraseRef.current = skipToErase;
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("debug") === "1") {
+      setMode("debug");
+      return;
+    }
+
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setMode(query.matches ? "static" : "animated");
+
+    sync();
+    query.addEventListener("change", sync);
+
+    return () => query.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    if (mode !== "animated") return;
+    beginDrawRef.current();
+  }, [mode]);
+
+  const handleAnimationEnd = (event: AnimationEvent<HTMLDivElement>) => {
+    const name = event.animationName;
+
+    if (name === "constellation-hold") {
+      if (phaseRef.current === "hold") {
+        setOverrides(null);
+        enterPhase("erase");
+      }
+      return;
+    }
+
+    if (name === "constellation-gap") {
+      if (phaseRef.current === "gap") {
+        beginDrawRef.current();
+      }
+      return;
+    }
+
+    if (name !== "constellation-draw" && name !== "constellation-erase") {
+      return;
+    }
+
+    const target = event.target as SVGPathElement;
+    if (target.dataset.glow === "true") return;
+
+    endedRef.current += 1;
+    if (endedRef.current !== geometryRef.current.edges.length) return;
+
+    if (name === "constellation-draw" && phaseRef.current === "draw") {
+      enterPhase("hold");
+    } else if (name === "constellation-erase" && phaseRef.current === "erase") {
+      enterPhase("gap");
+    }
+  };
+
+  const isStaticView = mode === "static" || mode === "debug";
+  const isAnimated = mode === "animated" && phase !== "idle";
+
+  const phaseClass =
+    phase === "draw"
+      ? "is-drawing"
+      : phase === "hold"
+        ? "is-drawing is-holding"
+        : phase === "erase"
+          ? "is-erasing"
+          : phase === "gap"
+            ? "is-gap"
+            : "";
 
   return (
     <div
-      className={`constellation-layer${debug ? " is-debug" : ""}`}
+      className={`constellation-layer${mode === "debug" ? " is-debug" : ""}`}
       aria-hidden="true"
     >
-      {debug && <div className="constellation-debug-grid" />}
+      {mode === "debug" && <div className="constellation-debug-grid" />}
 
-      {ORDER.map((key, index) => (
+      {isStaticView &&
+        ORDER.map((key, index) => (
+          <div
+            key={key}
+            className="constellation-slot is-static"
+            style={slotStyle(SLOTS[index])}
+          >
+            <ConstellationSvg
+              geometry={geometries[index]}
+              labels={mode === "debug"}
+            />
+          </div>
+        ))}
+
+      {isAnimated && (
         <div
-          key={key}
-          className="constellation-slot is-static"
-          style={slotStyle(SLOTS[index])}
+          key={`${ORDER[ACTIVE_INDEX]}-${ACTIVE_SLOT}`}
+          className={`constellation-slot ${phaseClass}`}
+          style={
+            {
+              ...slotStyle(slot),
+              "--hold-duration": HOLD_DURATION,
+              "--gap-duration": GAP_DURATION,
+            } as CSSProperties
+          }
+          onAnimationEnd={handleAnimationEnd}
         >
-          <ConstellationSvg geometry={geometries[index]} labels={debug} />
+          <ConstellationSvg
+            geometry={geometry}
+            labels={false}
+            overrides={overrides}
+          />
+          <span key={phase} className="constellation-timer" />
         </div>
-      ))}
+      )}
 
-      {debug && (
+      {mode === "debug" && (
         <div className="constellation-debug-slots">
-          {SLOTS.map((slot) => (
+          {SLOTS.map((item) => (
             <div
-              key={slot.id}
+              key={item.id}
               className="constellation-debug-slot"
-              style={slotStyle(slot)}
+              style={slotStyle(item)}
             >
-              <span>{slot.id}</span>
+              <span>{item.id}</span>
             </div>
           ))}
         </div>
