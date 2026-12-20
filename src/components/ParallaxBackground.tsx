@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { ConstellationField } from "./ConstellationField";
 
 const SCENE_SEED = 0x5eed1a7;
 const VIEWBOX_WIDTH = 1200;
@@ -354,6 +355,8 @@ export function ParallaxBackground() {
           </g>
         </svg>
       </div>
+
+      <ConstellationField />
 
       <div className="bg-layer bg-layer--hole" data-layer="hole" data-speed="0.13">
         <svg
