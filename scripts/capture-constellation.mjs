@@ -4,6 +4,7 @@ import path from "node:path";
 const base = process.env.BASE_URL ?? "http://localhost:3100";
 const outDir = path.join(process.cwd(), "screenshots");
 const debug = process.argv.includes("--debug");
+const reduced = process.argv.includes("--reduced");
 const prefix = process.argv.find((arg) => arg.startsWith("--prefix="))?.slice(9) ?? "constellation";
 
 const targets = [
@@ -21,20 +22,29 @@ for (const theme of themes) {
     const context = await browser.newContext({
       viewport: { width: target.width, height: target.height },
       colorScheme: theme,
-      reducedMotion: "no-preference",
+      reducedMotion: reduced ? "reduce" : "no-preference",
     });
     await context.addInitScript((value) => {
       localStorage.setItem("theme", value);
     }, theme);
 
     const page = await context.newPage();
+    page.on("pageerror", (error) => console.error("PAGEERROR", error.message));
     const url = `${base}/${debug ? "?debug=1" : ""}`;
     await page.goto(url, { waitUntil: "networkidle" });
-    await page.waitForTimeout(1200);
 
+    if (debug || reduced) {
+      await page.waitForTimeout(900);
+    } else {
+      await page.waitForSelector(".constellation-slot.is-holding", {
+        timeout: 8000,
+      });
+    }
+
+    const mode = debug ? "-debug" : reduced ? "-reduced" : "";
     const file = path.join(
       outDir,
-      `${prefix}${debug ? "-debug" : ""}-${theme}-${target.name}.png`
+      `${prefix}${mode}-${theme}-${target.name}.png`
     );
     await page.screenshot({ path: file });
     console.log(file);
