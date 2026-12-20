@@ -12,8 +12,6 @@ import { CONSTELLATIONS } from "@/app/constellations";
 import { SLOTS, type ConstellationSlot } from "@/app/constellationsCoordinate";
 
 const ORDER = ["orion", "crux", "lyra"];
-const ACTIVE_INDEX = 0;
-const ACTIVE_SLOT = 0;
 const DRAW_MS = 3000;
 const HOLD_DURATION = "1.8s";
 const GAP_DURATION = "0.8s";
@@ -179,14 +177,18 @@ export function ConstellationField() {
   const [mode, setMode] = useState<Mode>("pending");
   const [phase, setPhase] = useState<Phase>("idle");
   const [overrides, setOverrides] = useState<EraseOverride[] | null>(null);
+  const [index, setIndex] = useState(0);
+  const [slotIndex, setSlotIndex] = useState(0);
 
   const phaseRef = useRef<Phase>("idle");
   const startedAtRef = useRef(0);
   const endedRef = useRef(0);
+  const indexRef = useRef(0);
+  const slotIndexRef = useRef(0);
 
   const geometries = useMemo(() => ORDER.map(buildGeometry), []);
-  const geometry = geometries[ACTIVE_INDEX];
-  const slot = SLOTS[ACTIVE_SLOT];
+  const geometry = geometries[index];
+  const slot = SLOTS[slotIndex];
 
   const geometryRef = useRef(geometry);
   geometryRef.current = geometry;
@@ -198,7 +200,21 @@ export function ConstellationField() {
     setPhase(next);
   };
 
-  const beginDraw = () => {
+  const beginDraw = (next: boolean) => {
+    let nextIndex = indexRef.current;
+    let nextSlot = slotIndexRef.current;
+
+    if (next) {
+      nextIndex = (indexRef.current + 1) % ORDER.length;
+      nextSlot =
+        (slotIndexRef.current + 1 + (nextIndex % (SLOTS.length - 1))) %
+        SLOTS.length;
+    }
+
+    indexRef.current = nextIndex;
+    slotIndexRef.current = nextSlot;
+    setIndex(nextIndex);
+    setSlotIndex(nextSlot);
     setOverrides(null);
     enterPhase("draw");
   };
@@ -252,7 +268,7 @@ export function ConstellationField() {
 
   useEffect(() => {
     if (mode !== "animated") return;
-    beginDrawRef.current();
+    beginDrawRef.current(false);
   }, [mode]);
 
   const handleAnimationEnd = (event: AnimationEvent<HTMLDivElement>) => {
@@ -268,7 +284,7 @@ export function ConstellationField() {
 
     if (name === "constellation-gap") {
       if (phaseRef.current === "gap") {
-        beginDrawRef.current();
+        beginDrawRef.current(true);
       }
       return;
     }
@@ -327,8 +343,11 @@ export function ConstellationField() {
 
       {isAnimated && (
         <div
-          key={`${ORDER[ACTIVE_INDEX]}-${ACTIVE_SLOT}`}
+          key={`${ORDER[index]}-${slotIndex}`}
           className={`constellation-slot ${phaseClass}`}
+          data-constellation={ORDER[index]}
+          data-slot={slot.id}
+          data-phase={phase}
           style={
             {
               ...slotStyle(slot),
