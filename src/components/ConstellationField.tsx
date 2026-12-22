@@ -2,6 +2,7 @@
 
 import {
   useCallback,
+  useEffect,
   useMemo,
   useRef,
   useState,
@@ -172,6 +173,8 @@ function ConstellationAnimator({ geometries }: { geometries: Geometry[] }) {
   const indexRef = useRef(0);
   const slotIndexRef = useRef(0);
   const targetRef = useRef<Target | null>(null);
+  const activeSectionRef = useRef<Element | null>(null);
+  const pendingAdvanceRef = useRef(false);
 
   const geometry = geometries[index];
   const slot = SLOTS[slotIndex];
@@ -183,6 +186,68 @@ function ConstellationAnimator({ geometries }: { geometries: Geometry[] }) {
     statusRef.current = "leaving";
     setStatus("leaving");
   }, []);
+
+  const trigger = useCallback(() => {
+    if (statusRef.current === "visible") {
+      beginLeave();
+      return;
+    }
+
+    pendingAdvanceRef.current = true;
+  }, [beginLeave]);
+
+  useEffect(() => {
+    const sections = Array.from(
+      document.querySelectorAll<HTMLElement>("main section")
+    );
+    if (sections.length === 0) return;
+
+    const initialCenter = window.innerHeight / 2;
+    const initialSection = sections.find((section) => {
+      const rect = section.getBoundingClientRect();
+      return rect.top <= initialCenter && rect.bottom >= initialCenter;
+    });
+    if (initialSection) activeSectionRef.current = initialSection;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (
+            !entry.isIntersecting &&
+            entry.target === activeSectionRef.current
+          ) {
+            activeSectionRef.current = null;
+          }
+        }
+
+        const entering = entries.filter(
+          (entry) =>
+            entry.isIntersecting &&
+            entry.target !== activeSectionRef.current
+        );
+        if (entering.length === 0) return;
+
+        const center = window.innerHeight / 2;
+        const chosen = entering.reduce((best, entry) => {
+          const bestRect = best.boundingClientRect;
+          const rect = entry.boundingClientRect;
+          const bestDistance = Math.abs(
+            bestRect.top + bestRect.height / 2 - center
+          );
+          const distance = Math.abs(rect.top + rect.height / 2 - center);
+          return distance < bestDistance ? entry : best;
+        });
+
+        activeSectionRef.current = chosen.target;
+        trigger();
+      },
+      { rootMargin: "-45% 0px -45% 0px", threshold: 0 }
+    );
+
+    for (const section of sections) observer.observe(section);
+
+    return () => observer.disconnect();
+  }, [trigger]);
 
   const handleAnimationEnd = (event: AnimationEvent<HTMLDivElement>) => {
     const name = event.animationName;
@@ -212,6 +277,11 @@ function ConstellationAnimator({ geometries }: { geometries: Geometry[] }) {
 
       statusRef.current = "visible";
       setStatus("visible");
+
+      if (pendingAdvanceRef.current) {
+        pendingAdvanceRef.current = false;
+        beginLeave();
+      }
     }
   };
 
