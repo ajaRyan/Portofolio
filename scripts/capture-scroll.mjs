@@ -2,7 +2,7 @@ import { chromium } from "playwright";
 
 const base = process.env.BASE_URL ?? "http://localhost:3100";
 const theme = process.argv[2] ?? "dark";
-const prefix = process.argv[3] ?? "stage4";
+const prefix = process.argv[3] ?? "beam";
 
 const browser = await chromium.launch();
 const context = await browser.newContext({
@@ -17,23 +17,28 @@ const page = await context.newPage();
 page.on("pageerror", (error) => console.error("PAGEERROR", error.message));
 await page.goto(`${base}/`, { waitUntil: "networkidle" });
 
-await page.waitForSelector(".constellation-slot.is-drawing", { timeout: 8000 });
-await page.waitForTimeout(600);
-
+await page.waitForSelector('.constellation-slot[data-status="visible"]', {
+  timeout: 8000,
+});
+await page.waitForTimeout(500);
 await page.evaluate(() => {
   document
     .querySelector("#projects")
     ?.scrollIntoView({ behavior: "instant", block: "center" });
 });
 
-await page.waitForSelector(".constellation-slot.is-erasing", { timeout: 3000 });
-await page.waitForTimeout(400);
-await page.screenshot({ path: `screenshots/${prefix}-skip-erase-${theme}.png` });
-console.log(`screenshots/${prefix}-skip-erase-${theme}.png`);
-
-await page.waitForSelector(".constellation-slot.is-drawing", { timeout: 10000 });
-await page.waitForSelector(".constellation-slot.is-holding", { timeout: 6000 });
-await page.screenshot({ path: `screenshots/${prefix}-next-hold-${theme}.png` });
-console.log(`screenshots/${prefix}-next-hold-${theme}.png`);
+await page.waitForFunction(
+  () => {
+    const slot = document.querySelector(
+      '.constellation-slot[data-status="visible"]'
+    );
+    return slot?.getAttribute("data-constellation") === "crux";
+  },
+  { timeout: 4000 }
+);
+await page.waitForTimeout(1200);
+const file = `screenshots/${prefix}-scroll-next-${theme}.png`;
+await page.screenshot({ path: file });
+console.log(file);
 
 await browser.close();

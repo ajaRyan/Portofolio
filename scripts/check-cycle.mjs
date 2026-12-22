@@ -1,15 +1,7 @@
 import { chromium } from "playwright";
 
 const base = process.env.BASE_URL ?? "http://localhost:3100";
-const targetDraws = Number(process.argv[2] ?? 5);
-const sections = [
-  "#projects",
-  "#services",
-  "#about",
-  "#skills",
-  "#experience",
-  "#contact",
-];
+const targetAppearances = Number(process.argv[2] ?? 4);
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
@@ -23,64 +15,57 @@ const readState = () =>
       total: slots.length,
       constellation: active?.getAttribute("data-constellation") ?? "",
       slot: active?.getAttribute("data-slot") ?? "",
-      phase: active?.getAttribute("data-phase") ?? "idle",
+      status: active?.getAttribute("data-status") ?? "",
     };
   });
 
 await page.goto(`${base}/`, { waitUntil: "networkidle" });
-
-const draws = [];
-let lastDrawKey = "";
-let lastScrollAt = 0;
-let sectionIndex = 0;
+const started = Date.now();
+const appearances = [];
+let lastVisibleKey = "";
 let maxSlots = 0;
-const deadline = Date.now() + 75000;
+const deadline = Date.now() + 36000;
 
-while (draws.length < targetDraws && Date.now() < deadline) {
+while (appearances.length < targetAppearances && Date.now() < deadline) {
   const state = await readState();
   maxSlots = Math.max(maxSlots, state.total);
 
-  if (state.phase === "draw") {
+  if (state.status === "visible") {
     const key = `${state.constellation}@${state.slot}`;
-    if (key !== lastDrawKey) {
-      lastDrawKey = key;
-      draws.push(key);
-      console.log(`draw ${draws.length}: ${key}`);
-      if (draws.length > 1) {
-        const [previousConstellation, previousSlot] = draws[draws.length - 2].split("@");
-        const [constellation, slot] = key.split("@");
-        if (slot === previousSlot) throw new Error("Slot repeated on next draw");
-        if (
-          constellation ===
-          previousConstellation
-        ) {
-          throw new Error("Constellation repeated on next draw");
+    if (key !== lastVisibleKey) {
+      lastVisibleKey = key;
+      const at = Date.now() - started;
+      appearances.push({ at, ...state });
+      console.log(`${String(at).padStart(6)}ms ${key}`);
+      if (appearances.length > 1) {
+        const previous = appearances[appearances.length - 2];
+        if (previous.constellation === state.constellation) {
+          throw new Error("Constellation repeated on next appearance");
+        }
+        if (previous.slot === state.slot) {
+          throw new Error("Slot repeated on next appearance");
         }
       }
     }
   }
 
-  const canScroll =
-    state.phase === "hold" || state.phase === "idle" || state.phase === "draw";
-  if (canScroll && Date.now() - lastScrollAt > 1400) {
-    const selector = sections[sectionIndex % sections.length];
-    sectionIndex += 1;
-    await page.evaluate((target) => {
-      document
-        .querySelector(target)
-        ?.scrollIntoView({ behavior: "instant", block: "center" });
-    }, selector);
-    lastScrollAt = Date.now();
-  }
-
-  await page.waitForTimeout(80);
+  await page.waitForTimeout(60);
 }
 
-console.log("draw sequence:", draws.join(" -> "));
+console.log("sequence:", appearances.map((a) => `${a.constellation}@${a.slot}`).join(" -> "));
 console.log("max slots in DOM:", maxSlots);
 
-if (draws.length < targetDraws) {
-  throw new Error(`Only observed ${draws.length} draws`);
+if (appearances.length < targetAppearances) {
+  throw new Error(`Only observed ${appearances.length} appearances`);
+}
+if (maxSlots !== 1) throw new Error(`Expected one slot in DOM, got ${maxSlots}`);
+const expected = ["orion@north-west", "crux@south-east", "lyra@north-west", "orion@east-mid"];
+for (let i = 0; i < expected.length; i += 1) {
+  const actual = `${appearances[i].constellation}@${appearances[i].slot}`;
+  if (actual !== expected[i]) {
+    throw new Error(`Expected ${expected[i]} at step ${i + 1}, got ${actual}`);
+  }
 }
 
 await browser.close();
+console.log("constellation cycle check passed");

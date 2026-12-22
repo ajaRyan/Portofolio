@@ -2,7 +2,7 @@ import { chromium } from "playwright";
 
 const base = process.env.BASE_URL ?? "http://localhost:3100";
 const theme = process.argv[2] ?? "dark";
-const prefix = process.argv[3] ?? "stage3";
+const prefix = process.argv[3] ?? "beam";
 const width = Number(process.argv[4] ?? 1920);
 const height = Number(process.argv[5] ?? 1080);
 
@@ -17,40 +17,36 @@ await context.addInitScript((value) => {
 
 const page = await context.newPage();
 page.on("pageerror", (error) => console.error("PAGEERROR", error.message));
-
 await page.goto(`${base}/`, { waitUntil: "networkidle" });
 
 const captured = new Set();
-const deadline = Date.now() + 40000;
+const deadline = Date.now() + 30000;
 
 while (captured.size < 3 && Date.now() < deadline) {
   const state = await page.evaluate(() => {
     const slot = document.querySelector(
-      ".constellation-slot:not(.is-static)"
+      '.constellation-slot[data-status="visible"]'
     );
-    return {
-      constellation: slot?.getAttribute("data-constellation") ?? "",
-      phase: slot?.getAttribute("data-phase") ?? "",
-    };
+    return slot?.getAttribute("data-constellation") ?? "";
   });
 
-  if (
-    state.phase === "hold" &&
-    state.constellation &&
-    !captured.has(state.constellation)
-  ) {
-    captured.add(state.constellation);
-    const file = `screenshots/${prefix}-${theme}-${state.constellation}.png`;
+  if (state && !captured.has(state)) {
+    captured.add(state);
+    await page.waitForTimeout(1200);
+    const file = `screenshots/${prefix}-${theme}-${state}.png`;
     await page.screenshot({ path: file });
     console.log(file);
     continue;
   }
 
-  await page.waitForTimeout(100);
+  await page.waitForTimeout(80);
 }
 
 if (captured.size < 3) {
-  console.error("Missing constellations:", ["orion", "crux", "lyra"].filter((key) => !captured.has(key)));
+  console.error(
+    "Missing constellations:",
+    ["orion", "crux", "lyra"].filter((key) => !captured.has(key))
+  );
   process.exitCode = 1;
 }
 

@@ -5,7 +5,8 @@ const base = process.env.BASE_URL ?? "http://localhost:3100";
 const outDir = path.join(process.cwd(), "screenshots");
 const debug = process.argv.includes("--debug");
 const reduced = process.argv.includes("--reduced");
-const prefix = process.argv.find((arg) => arg.startsWith("--prefix="))?.slice(9) ?? "constellation";
+const prefix =
+  process.argv.find((arg) => arg.startsWith("--prefix="))?.slice(9) ?? "beam";
 
 const targets = [
   { name: "desktop", width: 1920, height: 1080 },
@@ -14,7 +15,6 @@ const targets = [
 ];
 
 const themes = ["dark", "light"];
-
 const browser = await chromium.launch();
 
 for (const theme of themes) {
@@ -34,11 +34,15 @@ for (const theme of themes) {
     await page.goto(url, { waitUntil: "networkidle" });
 
     if (debug || reduced) {
-      await page.waitForTimeout(900);
-    } else {
-      await page.waitForSelector(".constellation-slot.is-holding", {
+      await page.waitForSelector(".constellation-slot.is-static", {
         timeout: 8000,
       });
+      await page.waitForTimeout(500);
+    } else {
+      await page.waitForSelector('.constellation-slot[data-status="visible"]', {
+        timeout: 8000,
+      });
+      await page.waitForTimeout(1800);
     }
 
     const mode = debug ? "-debug" : reduced ? "-reduced" : "";
