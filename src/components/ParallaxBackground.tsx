@@ -356,8 +356,6 @@ export function ParallaxBackground() {
         </svg>
       </div>
 
-      <ConstellationField />
-
       <div className="bg-layer bg-layer--hole" data-layer="hole" data-speed="0.13">
         <svg
           className="bg-sky"
@@ -393,6 +391,8 @@ export function ParallaxBackground() {
           </g>
         </svg>
       </div>
+
+      <ConstellationField />
     </div>
   );
 }
